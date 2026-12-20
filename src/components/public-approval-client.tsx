@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { formatCents } from '@/lib/money';
 import { ApprovalStepper } from './approval-stepper';
+import { BrandLoader } from './premium-loader';
 import { AttachmentLightbox, type LightboxAttachment } from './attachment-lightbox';
 import { useToast } from './toast-provider';
 
@@ -176,14 +177,7 @@ export function PublicApprovalClient({ token }: { token: string }) {
   }
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-[#f7f9f8] flex items-center justify-center p-4">
-        <div className="flex flex-col items-center gap-3 text-[#4a5d57]">
-          <Loader2 className="h-6 w-6 animate-spin text-[#0f766e]" />
-          <p className="text-sm">Loading approval request...</p>
-        </div>
-      </div>
-    );
+    return <BrandLoader label="Loading approval request..." fullScreen />;
   }
 
   if (errorState || !data) {
@@ -221,7 +215,7 @@ export function PublicApprovalClient({ token }: { token: string }) {
     <div className="min-h-screen bg-ambient-grid text-[#0c1a17] flex flex-col">
       {/* Minimal Client Header */}
       <header className="border-b border-[#e2e7e4] bg-white/90 backdrop-blur-md">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <div className="h-7 w-7 rounded-lg bg-[#0f766e] flex items-center justify-center text-white shadow-sm">
               <Lock className="h-3.5 w-3.5" />
@@ -236,7 +230,7 @@ export function PublicApprovalClient({ token }: { token: string }) {
         </div>
       </header>
 
-      <main id="main-content" className="flex-1 max-w-3xl mx-auto w-full px-4 sm:px-6 py-8 space-y-6">
+      <main id="main-content" className="flex-1 max-w-4xl mx-auto w-full px-4 sm:px-6 py-8 space-y-6">
         {/* Status Banner for Decided / Expired */}
         {isDecided && (
           <div
@@ -452,7 +446,7 @@ export function PublicApprovalClient({ token }: { token: string }) {
                 type="button"
                 disabled={submitting !== null}
                 onClick={() => submitDecision('approved')}
-                className="h-11 rounded-xl bg-[#0f766e] hover:bg-[#115e59] text-white shadow-sm font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60 cursor-pointer"
+                className="btn-primary h-11 px-4 text-sm"
               >
                 {submitting === 'approved' ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -465,7 +459,7 @@ export function PublicApprovalClient({ token }: { token: string }) {
                 type="button"
                 disabled={submitting !== null}
                 onClick={() => submitDecision('deferred')}
-                className="h-11 rounded-xl border border-[#e2e7e4] bg-[#f7f9f8] hover:bg-[#eef2f0] text-[#0c1a17] font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60 cursor-pointer"
+                className="btn-secondary h-11 px-4 text-sm"
               >
                 {submitting === 'deferred' ? (
                   <Loader2 className="h-4 w-4 animate-spin" />

@@ -2,31 +2,43 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
-  Check,
+  BadgeDollarSign,
+  Building2,
+  Calculator,
   CheckCircle2,
   Circle,
   Clock,
-  Copy,
   FileDown,
-  History,
-  Link2,
+  FileSpreadsheet,
+  Filter,
+  ListChecks,
   Loader2,
+  Mail,
   Plus,
+  Tag,
   Trash2,
+  TrendingUp,
+  Wallet,
 } from 'lucide-react';
 import { formatCents } from '@/lib/money';
+import { AuditTrailDrawer } from './audit-trail-drawer';
 import {
-  AttachmentUploader,
-  type AttachmentItem,
-} from './attachment-uploader';
-import {
-  AuditTrailDrawer,
-  type AuditLogEntry,
-} from './audit-trail-drawer';
+  ChangeRequestCard,
+  type ChangeRequestData,
+} from './change-request-card';
 import { NewChangeRequestModal } from './new-change-request-modal';
-import { ApprovalStepper } from './approval-stepper';
+import { BrandLoader } from './premium-loader';
+import { SectionDivider } from './ui/section-divider';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from './ui/select';
 import { VerdictBanner } from './verdict-banner';
 import { useToast } from './toast-provider';
 
@@ -56,36 +68,6 @@ interface ScopeItemData {
   isCompleted: boolean;
 }
 
-interface ChangeRequestData {
-  id: string;
-  title: string;
-  description: string;
-  classification: 'in_scope' | 'out_of_scope';
-  estimatedHours: string;
-  extraCostCents: number;
-  status: 'draft' | 'pending_approval' | 'approved' | 'deferred' | 'rejected';
-  approvalToken: string | null;
-  clientDecisionNote: string | null;
-  auditLogs: AuditLogEntry[];
-  attachments: AttachmentItem[];
-}
-
-const STATUS_BADGES: Record<ChangeRequestData['status'], string> = {
-  draft: 'bg-[#f1f5f3] text-[#4a5d57] border-[#d5ddd9]',
-  pending_approval: 'bg-amber-50 text-amber-700 border-amber-200',
-  approved: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  deferred: 'bg-blue-50 text-[#2563eb] border-blue-200',
-  rejected: 'bg-rose-50 text-rose-700 border-rose-200',
-};
-
-const STATUS_LABELS: Record<ChangeRequestData['status'], string> = {
-  draft: 'Draft',
-  pending_approval: 'Pending Approval',
-  approved: 'Approved',
-  deferred: 'Deferred',
-  rejected: 'Rejected',
-};
-
 export function ProjectDetailClient({
   projectId,
   isDemo,
@@ -114,6 +96,8 @@ export function ProjectDetailClient({
   const [sharingId, setSharingId] = useState<string | null>(null);
   const [copiedCrId, setCopiedCrId] = useState<string | null>(null);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [deletingCrId, setDeletingCrId] = useState<string | null>(null);
+  const [historyCr, setHistoryCr] = useState<ChangeRequestData | null>(null);
 
   function markCopied(id: string) {
     setCopiedCrId(id);
@@ -122,8 +106,6 @@ export function ProjectDetailClient({
       setCopiedCrId((prev) => (prev === id ? null : prev));
     }, 2000);
   }
-  const [deletingCrId, setDeletingCrId] = useState<string | null>(null);
-  const [historyCr, setHistoryCr] = useState<ChangeRequestData | null>(null);
 
   async function loadProject() {
     try {
@@ -175,7 +157,9 @@ export function ProjectDetailClient({
         if (!cancelled) setLoading(false);
       }
     })();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [projectId, toast]);
 
   async function handleAddScopeItem(e: React.FormEvent) {
@@ -286,33 +270,24 @@ export function ProjectDetailClient({
 
   if (loading) {
     return (
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
-        <div className="h-8 w-48 rounded-lg bg-white animate-pulse" />
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          {[1, 2, 3, 4].map((i) => (
-            <div
-              key={i}
-              className="h-24 rounded-xl bg-white border border-[#e2e7e4] animate-pulse"
-            />
-          ))}
-        </div>
-        <div className="h-64 rounded-xl bg-white border border-[#e2e7e4] animate-pulse" />
+      <main id="main-content" className="w-full px-5 sm:px-8 lg:px-10 py-10">
+        <BrandLoader label="Loading project workspace..." />
       </main>
     );
   }
 
   if (notFoundError || !project || !budget) {
     return (
-      <main className="max-w-3xl mx-auto px-4 sm:px-6 py-20 text-center space-y-4">
-        <h1 className="text-xl font-semibold text-[#0c1a17]">Project not found</h1>
-        <p className="text-sm text-[#4a5d57]">
+      <main
+        id="main-content"
+        className="w-full px-5 sm:px-8 py-24 text-center space-y-4"
+      >
+        <h1 className="text-2xl font-bold text-[#0c1a17]">Project not found</h1>
+        <p className="text-sm text-[#465b55]">
           This project does not exist or you do not have access to it.
         </p>
-        <Link
-          href="/dashboard"
-          className="inline-flex items-center gap-2 rounded-lg border border-[#e2e7e4] bg-white px-4 py-2 text-sm text-[#0c1a17] hover:bg-[#eef2f0]"
-        >
-          <ArrowLeft className="h-4 w-4" />
+        <Link href="/dashboard" className="btn-secondary h-10 px-4 text-sm">
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to Dashboard
         </Link>
       </main>
@@ -335,450 +310,431 @@ export function ProjectDetailClient({
     return true;
   });
 
+  const pendingCrs = changeRequests.filter(
+    (cr) => cr.status === 'pending_approval'
+  );
+  const draftCrs = changeRequests.filter((cr) => cr.status === 'draft');
+
   return (
-    <main id="main-content" className="max-w-6xl mx-auto px-4 sm:px-6 py-8 w-full space-y-7">
-      {/* Header */}
-      <div className="space-y-4">
+    <main
+      id="main-content"
+      className="w-full px-5 sm:px-8 lg:px-10 py-7 space-y-6"
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.28 }}
+        className="space-y-3"
+      >
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4a5d57] hover:text-[#0f766e] transition-colors"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#465b55] hover:text-[#0f766e] transition-colors"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           All Projects
         </Link>
 
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0c1a17]">
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center gap-3">
+              <h1 className="text-3xl sm:text-[34px] font-extrabold tracking-tight text-[#0c1a17]">
                 {project.name}
               </h1>
-              <span className="px-2 py-0.5 rounded-full text-[11px] font-medium border bg-teal-50 text-[#0f766e] border-teal-200">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border capitalize bg-teal-50 text-[#0f766e] border-teal-200">
+                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                 {project.status}
               </span>
             </div>
-            <p className="text-sm text-[#4a5d57] mt-1">
-              Client: <span className="text-[#0c1a17]">{project.clientName}</span>
-              {project.clientEmail ? ` • ${project.clientEmail}` : ''} &bull;
-              Rate:{' '}
-              <span className="font-mono text-[#0c1a17]">
+
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-[#dfe6e3] px-2.5 py-1 text-xs font-medium text-[#0c1a17]">
+                <Building2 className="h-3.5 w-3.5 text-[#0f766e]" aria-hidden="true" />
+                {project.clientName}
+              </span>
+              {project.clientEmail && (
+                <span className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-[#dfe6e3] px-2.5 py-1 text-xs font-medium text-[#334640]">
+                  <Mail className="h-3.5 w-3.5 text-[#2563eb]" aria-hidden="true" />
+                  {project.clientEmail}
+                </span>
+              )}
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-[#dfe6e3] px-2.5 py-1 text-xs font-mono font-semibold text-[#0c1a17]">
+                <BadgeDollarSign className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
                 {formatCents(project.hourlyRateCents, project.currency)}/hr
               </span>
-            </p>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
             <Link
               href={`/projects/${project.id}/summary`}
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-[#e2e7e4] bg-white hover:bg-[#eef2f0] text-xs font-medium text-[#0c1a17] transition-colors"
+              className="btn-secondary h-10 px-4 text-sm"
             >
-              <FileDown className="h-3.5 w-3.5" />
+              <FileDown className="h-4 w-4 text-[#465b55]" aria-hidden="true" />
               Billing Summary
             </Link>
             <button
               type="button"
               onClick={() => setCrModalOpen(true)}
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-[#0f766e] hover:bg-[#115e59] text-white text-xs font-semibold transition-colors cursor-pointer"
+              className="btn-primary h-10 px-4 text-sm"
             >
-              <Plus className="h-3.5 w-3.5" />
+              <Plus className="h-4 w-4" aria-hidden="true" />
               Log Change Request
             </button>
           </div>
         </div>
-      </div>
+      </motion.div>
 
-      {/* Verdict-First Action Banner */}
-      {(() => {
-        const pendingCrs = changeRequests.filter((cr) => cr.status === 'pending_approval');
-        const draftCrs = changeRequests.filter((cr) => cr.status === 'draft');
-        if (pendingCrs.length > 0) {
-          return (
-            <VerdictBanner
-              tone="pending"
-              title={`${pendingCrs.length} request${pendingCrs.length === 1 ? '' : 's'} (${formatCents(budget.pendingExposureCents, project.currency)}) awaiting client sign-off`}
-              description="Filter pending items to copy or follow up on the approval link."
-              actionLabel="Show pending"
-              onAction={() => {
-                setActiveTab('requests');
-                setStatusFilter('pending_approval');
-                setClassFilter('all');
-              }}
-            />
-          );
-        }
-        if (draftCrs.length > 0) {
-          return (
-            <VerdictBanner
-              tone="draft"
-              title={`${draftCrs.length} draft request${draftCrs.length === 1 ? '' : 's'} ready to send`}
-              description="Share a zero-login approval link so your client can sign off."
-              actionLabel="Show drafts"
-              onAction={() => {
-                setActiveTab('requests');
-                setStatusFilter('draft');
-                setClassFilter('all');
-              }}
-            />
-          );
-        }
-        return (
-          <VerdictBanner
-            tone="clear"
-            title="All change requests are resolved"
-            description="No pending client approvals or unsent drafts on this project."
-          />
-        );
-      })()}
+      {pendingCrs.length > 0 ? (
+        <VerdictBanner
+          tone="pending"
+          title={`${pendingCrs.length} request${pendingCrs.length === 1 ? '' : 's'} (${formatCents(budget.pendingExposureCents, project.currency)}) awaiting client sign-off`}
+          description="Filter pending items to copy or follow up on the approval link."
+          actionLabel="Show pending"
+          onAction={() => {
+            setActiveTab('requests');
+            setStatusFilter('pending_approval');
+            setClassFilter('all');
+          }}
+        />
+      ) : draftCrs.length > 0 ? (
+        <VerdictBanner
+          tone="draft"
+          title={`${draftCrs.length} draft request${draftCrs.length === 1 ? '' : 's'} ready to send`}
+          description="Share a zero-login approval link so your client can sign off."
+          actionLabel="Show drafts"
+          onAction={() => {
+            setActiveTab('requests');
+            setStatusFilter('draft');
+            setClassFilter('all');
+          }}
+        />
+      ) : (
+        <VerdictBanner
+          tone="clear"
+          title="All change requests are resolved"
+          description="No pending client approvals or unsent drafts on this project."
+        />
+      )}
 
-      {/* Live Budget Impact */}
-      <section className="space-y-3">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div className="surface-card rounded-xl border border-[#e2e7e4] border-t-2 border-t-[#9fb0a8] p-4">
-            <p className="text-xs text-[#334640]">Original Budget</p>
-            <p className="mt-1.5 text-lg sm:text-xl font-bold font-mono text-[#0c1a17] tabular-nums">
-              {formatCents(budget.originalBudgetCents, project.currency)}
-            </p>
-          </div>
-          <div className="surface-card rounded-xl border border-[#e2e7e4] border-t-2 border-t-[#059669] p-4">
-            <p className="text-xs text-emerald-700">Approved Extras</p>
-            <p className="mt-1.5 text-lg sm:text-xl font-bold font-mono text-[#0f766e] tabular-nums">
-              +{formatCents(budget.approvedExtrasCents, project.currency)}
-            </p>
-          </div>
-          <div className="surface-card rounded-xl border border-[#e2e7e4] border-t-2 border-t-[#d97706] p-4">
-            <p className="text-xs text-amber-700">Pending Exposure</p>
-            <p className="mt-1.5 text-lg sm:text-xl font-bold font-mono text-amber-700 tabular-nums">
-              {formatCents(budget.pendingExposureCents, project.currency)}
-            </p>
-          </div>
-          <div className="surface-card rounded-xl border border-[#e2e7e4] border-t-2 border-t-[#2563eb] p-4">
-            <p className="text-xs text-[#2563eb]">Updated Project Total</p>
-            <p className="mt-1.5 text-lg sm:text-xl font-bold font-mono text-[#0c1a17] tabular-nums">
-              {formatCents(budget.updatedTotalCents, project.currency)}
-            </p>
-          </div>
+      <section className="space-y-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          {[
+            {
+              label: 'Original Budget',
+              value: formatCents(budget.originalBudgetCents, project.currency),
+              accent: 'border-t-[#9fb0a8]',
+              iconBg: 'bg-[#f1f5f3] border-[#dfe6e3] text-[#465b55]',
+              icon: <Wallet className="h-4.5 w-4.5" aria-hidden="true" />,
+              valClass: 'text-[#0c1a17]',
+            },
+            {
+              label: 'Approved Extras',
+              value: `+${formatCents(budget.approvedExtrasCents, project.currency)}`,
+              accent: 'border-t-[#059669]',
+              iconBg: 'bg-emerald-50 border-emerald-200 text-emerald-700',
+              icon: <TrendingUp className="h-4.5 w-4.5" aria-hidden="true" />,
+              valClass: 'text-emerald-700',
+            },
+            {
+              label: 'Pending Exposure',
+              value: formatCents(budget.pendingExposureCents, project.currency),
+              accent: 'border-t-[#d97706]',
+              iconBg: 'bg-amber-50 border-amber-200 text-amber-700',
+              icon: <Clock className="h-4.5 w-4.5" aria-hidden="true" />,
+              valClass: 'text-amber-700',
+            },
+            {
+              label: 'Updated Project Total',
+              value: formatCents(budget.updatedTotalCents, project.currency),
+              accent: 'border-t-[#2563eb]',
+              iconBg: 'bg-blue-50 border-blue-200 text-[#2563eb]',
+              icon: <Calculator className="h-4.5 w-4.5" aria-hidden="true" />,
+              valClass: 'text-[#0c1a17]',
+            },
+          ].map((kpi, idx) => (
+            <motion.div
+              key={kpi.label}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.28, delay: idx * 0.05 }}
+              className={`surface-card rounded-2xl border border-[#dfe6e3] border-t-2 ${kpi.accent} p-5 flex items-start justify-between gap-3`}
+            >
+              <div>
+                <p className="text-sm font-medium text-[#465b55]">{kpi.label}</p>
+                <p
+                  className={`mt-2 text-2xl font-bold font-mono tabular-nums tracking-tight ${kpi.valClass}`}
+                >
+                  {kpi.value}
+                </p>
+              </div>
+              <div
+                className={`h-10 w-10 rounded-xl border flex items-center justify-center shrink-0 ${kpi.iconBg}`}
+              >
+                {kpi.icon}
+              </div>
+            </motion.div>
+          ))}
         </div>
-        <div className="h-2 w-full rounded-full bg-white border border-[#e2e7e4] overflow-hidden flex">
-          <div className="h-full bg-[#9fb0a8] transition-all duration-300" style={{ width: `${originalPct}%` }} />
-          <div className="h-full bg-[#059669] transition-all duration-300" style={{ width: `${approvedPct}%` }} />
-          <div className="h-full bg-amber-500 transition-all duration-300" style={{ width: `${pendingPct}%` }} />
+
+        <div className="h-2.5 w-full rounded-full bg-[#e6ece9] overflow-hidden flex">
+          <motion.div initial={{ width: 0 }} animate={{ width: `${originalPct}%` }} transition={{ duration: 0.55 }} className="h-full bg-[#9fb0a8]" />
+          <motion.div initial={{ width: 0 }} animate={{ width: `${approvedPct}%` }} transition={{ duration: 0.55, delay: 0.1 }} className="h-full bg-[#059669]" />
+          <motion.div initial={{ width: 0 }} animate={{ width: `${pendingPct}%` }} transition={{ duration: 0.55, delay: 0.2 }} className="h-full bg-amber-500" />
         </div>
       </section>
 
-      {/* Tabs */}
-      <div role="tablist" aria-label="Project sections" className="flex items-center gap-1 border-b border-[#e2e7e4]">
-        <button
-          type="button"
-          role="tab" aria-selected={activeTab === 'requests'} onClick={() => setActiveTab('requests')}
-          className={`px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors cursor-pointer ${
-            activeTab === 'requests'
-              ? 'border-[#0f766e] text-[#0f766e]'
-              : 'border-transparent text-[#4a5d57] hover:text-[#0c1a17]'
-          }`}
+      <SectionDivider />
+
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div
+          role="tablist"
+          aria-label="Project sections"
+          className="inline-flex items-center gap-1 rounded-xl bg-[#ebf0ed] p-1 border border-[#dce4e0]"
         >
-          Change Requests ({changeRequests.length})
-        </button>
-        <button
-          type="button"
-          role="tab" aria-selected={activeTab === 'scope'} onClick={() => setActiveTab('scope')}
-          className={`px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors cursor-pointer ${
-            activeTab === 'scope'
-              ? 'border-[#0f766e] text-[#0f766e]'
-              : 'border-transparent text-[#4a5d57] hover:text-[#0c1a17]'
-          }`}
-        >
-          Baseline Scope ({scopeItems.length})
-        </button>
+          {(
+            [
+              {
+                id: 'requests',
+                label: `Change Requests (${changeRequests.length})`,
+                icon: <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />,
+              },
+              {
+                id: 'scope',
+                label: `Baseline Scope (${scopeItems.length})`,
+                icon: <ListChecks className="h-4 w-4" aria-hidden="true" />,
+              },
+            ] as const
+          ).map((tab) => {
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveTab(tab.id)}
+                className={`relative inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
+                  active
+                    ? 'text-[#0f766e]'
+                    : 'text-[#465b55] hover:text-[#0c1a17]'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="projectDetailTabPill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-lg bg-white shadow-xs border border-[#dce4e0]"
+                  />
+                )}
+                <span className="relative z-10 inline-flex items-center gap-2">
+                  {tab.icon}
+                  {tab.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {activeTab === 'requests' && (
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Select value={classFilter} onValueChange={setClassFilter}>
+              <SelectTrigger
+                aria-label="Filter by scope classification"
+                icon={<Tag className="h-3.5 w-3.5" aria-hidden="true" />}
+                className="min-w-[160px]"
+              >
+                <SelectValue placeholder="All Types" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Types</SelectItem>
+                <SelectItem value="out_of_scope">Out of Scope</SelectItem>
+                <SelectItem value="in_scope">In Scope</SelectItem>
+              </SelectContent>
+            </Select>
+
+            <Select value={statusFilter} onValueChange={setStatusFilter}>
+              <SelectTrigger
+                aria-label="Filter by status"
+                icon={<Filter className="h-3.5 w-3.5" aria-hidden="true" />}
+                className="min-w-[180px]"
+              >
+                <SelectValue placeholder="All Statuses" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Statuses</SelectItem>
+                <SelectItem value="draft">Draft</SelectItem>
+                <SelectItem value="pending_approval">Pending Approval</SelectItem>
+                <SelectItem value="approved">Approved</SelectItem>
+                <SelectItem value="deferred">Deferred</SelectItem>
+                <SelectItem value="rejected">Rejected</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        )}
       </div>
 
-      {activeTab === 'requests' ? (
-        <section className="space-y-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <select
-              aria-label="Filter by scope classification" value={classFilter}
-              onChange={(e) => setClassFilter(e.target.value)}
-              className="h-8 rounded-lg border border-[#e2e7e4] bg-white px-2.5 text-xs text-[#0c1a17] focus:border-[#0f766e] focus:outline-none"
-            >
-              <option value="all">All Types</option>
-              <option value="out_of_scope">Out of Scope</option>
-              <option value="in_scope">In Scope</option>
-            </select>
-            <select
-              aria-label="Filter by status" value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-8 rounded-lg border border-[#e2e7e4] bg-white px-2.5 text-xs text-[#0c1a17] focus:border-[#0f766e] focus:outline-none"
-            >
-              <option value="all">All Statuses</option>
-              <option value="draft">Draft</option>
-              <option value="pending_approval">Pending Approval</option>
-              <option value="approved">Approved</option>
-              <option value="deferred">Deferred</option>
-              <option value="rejected">Rejected</option>
-            </select>
-          </div>
-
-          {filteredRequests.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#e2e7e4] bg-[#f7f9f8] p-10 text-center space-y-2">
-              <p className="text-sm font-medium text-[#334640]">
-                No matching change requests
-              </p>
-              <p className="text-xs text-[#647871]">
-                Log incoming client requests to classify scope boundaries and
-                collect formal approval.
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-3.5">
-              {filteredRequests.map((cr) => {
-                const isDecided =
-                  cr.status === 'approved' || cr.status === 'deferred';
-                return (
-                  <article
-                    key={cr.id}
-                    className="surface-card rounded-xl border border-[#e2e7e4] hover:border-[#c8d3cd] p-4 sm:p-5 space-y-3.5 transition-colors"
-                  >
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div className="space-y-1.5 min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span
-                            className={`px-2 py-0.5 rounded-full text-[11px] font-medium border ${
-                              cr.classification === 'out_of_scope'
-                                ? 'bg-rose-50 text-rose-700 border-rose-200'
-                                : 'bg-[#f1f5f3] text-[#4a5d57] border-[#d5ddd9]'
-                            }`}
-                          >
-                            {cr.classification === 'out_of_scope'
-                              ? 'Out of Scope'
-                              : 'In Scope'}
-                          </span>
-                          <span
-                            className={`px-2 py-0.5 rounded-full text-[11px] font-medium border ${STATUS_BADGES[cr.status]}`}
-                          >
-                            {STATUS_LABELS[cr.status]}
-                          </span>
-                        </div>
-                        <h3 className="text-base font-semibold text-[#0c1a17]">
-                          {cr.title}
-                        </h3>
-                        <p className="text-xs text-[#4a5d57] leading-relaxed whitespace-pre-line">
-                          {cr.description}
-                        </p>
-                        <ApprovalStepper status={cr.status} />
-                      </div>
-                      <div className="text-right shrink-0">
-                        <p className="font-mono text-base font-bold text-[#0c1a17] tabular-nums">
-                          {cr.classification === 'in_scope'
-                            ? formatCents(0, project.currency)
-                            : `+${formatCents(cr.extraCostCents, project.currency)}`}
-                        </p>
-                        <p className="text-[11px] text-[#647871] inline-flex items-center gap-1 mt-0.5">
-                          <Clock className="h-3 w-3" />
-                          {Number(cr.estimatedHours)}h est.
-                        </p>
-                      </div>
-                    </div>
-
-                    {cr.clientDecisionNote && (
-                      <div className="rounded-lg border border-[#e2e7e4] bg-[#f7f9f8] px-3 py-2 text-xs text-[#334640]">
-                        <span className="font-semibold text-[#4a5d57] mr-1">
-                          Client note:
-                        </span>
-                        {cr.clientDecisionNote}
-                      </div>
-                    )}
-
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        {!isDecided && (
-                          <button
-                            type="button"
-                            onClick={() => handleShareForApproval(cr)}
-                            disabled={sharingId === cr.id}
-                            className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border text-xs font-medium transition-all duration-200 disabled:opacity-50 cursor-pointer ${
-                              copiedCrId === cr.id
-                                ? 'bg-emerald-50 border-emerald-400 text-emerald-800 shadow-xs'
-                                : 'bg-blue-50 hover:bg-blue-100 border-blue-200 text-[#2563eb]'
-                            }`}
-                          >
-                            {sharingId === cr.id ? (
-                              <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-                            ) : copiedCrId === cr.id ? (
-                              <Check className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
-                            ) : (
-                              <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
-                            )}
-                            <span>
-                              {copiedCrId === cr.id
-                                ? 'Copied!'
-                                : cr.approvalToken
-                                  ? 'Copy Approval Link'
-                                  : 'Share for Approval'}
-                            </span>
-                          </button>
-                        )}
-                        {cr.approvalToken && isDecided && (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              handleCopyExistingLink(cr.id, cr.approvalToken!)
-                            }
-                            className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border text-xs font-medium transition-all duration-200 cursor-pointer ${
-                              copiedCrId === cr.id
-                                ? 'bg-emerald-50 border-emerald-400 text-emerald-800 shadow-xs'
-                                : 'border-[#e2e7e4] bg-[#f7f9f8] hover:bg-[#eef2f0] text-[#334640]'
-                            }`}
-                          >
-                            {copiedCrId === cr.id ? (
-                              <Check className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
-                            ) : (
-                              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                            )}
-                            {copiedCrId === cr.id ? 'Copied!' : 'Copy Receipt Link'}
-                          </button>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => setHistoryCr(cr)}
-                          className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-[#e2e7e4] bg-[#f7f9f8] hover:bg-[#eef2f0] text-[#334640] text-xs font-medium transition-colors cursor-pointer"
-                        >
-                          <History className="h-3.5 w-3.5" />
-                          Audit Trail ({cr.auditLogs.length})
-                        </button>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteCr(cr.id)}
-                        disabled={deletingCrId === cr.id}
-                        className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg text-xs text-[#647871] hover:text-rose-700 hover:bg-rose-50 transition-colors disabled:opacity-50 cursor-pointer"
-                        aria-label="Delete change request"
-                      >
-                        {deletingCrId === cr.id ? (
-                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                        ) : (
-                          <Trash2 className="h-3.5 w-3.5" />
-                        )}
-                      </button>
-                    </div>
-
-                    <AttachmentUploader
-                      changeRequestId={cr.id}
-                      attachments={cr.attachments}
-                      isDemo={isDemo}
-                      onChange={loadProject}
-                    />
-                  </article>
-                );
-              })}
-            </div>
-          )}
-        </section>
-      ) : (
-        <section className="space-y-5">
-          <form
-            onSubmit={handleAddScopeItem}
-            className="rounded-xl border border-[#e2e7e4] bg-white p-4 flex flex-col sm:flex-row gap-3"
+      <AnimatePresence mode="wait">
+        {activeTab === 'requests' ? (
+          <motion.section
+            key="tab-requests"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2 }}
+            className="space-y-4"
           >
-            <input
-              type="text"
-              required
-              value={newScopeTitle}
-              onChange={(e) => setNewScopeTitle(e.target.value)}
-              placeholder="Deliverable title (e.g., Stripe checkout integration)"
-              className="flex-1 h-10 rounded-lg border border-[#e2e7e4] bg-[#f7f9f8] px-3 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:border-[#0f766e] focus:outline-none"
-            />
-            <input
-              type="text"
-              value={newScopeDesc}
-              onChange={(e) => setNewScopeDesc(e.target.value)}
-              placeholder="Optional note"
-              className="sm:w-56 h-10 rounded-lg border border-[#e2e7e4] bg-[#f7f9f8] px-3 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:border-[#0f766e] focus:outline-none"
-            />
-            <button
-              type="submit"
-              disabled={addingScope}
-              className="h-10 px-4 rounded-lg bg-[#0f766e] hover:bg-[#115e59] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 disabled:opacity-60 cursor-pointer shrink-0"
+            {filteredRequests.length === 0 ? (
+              <div className="surface-card rounded-2xl border border-dashed border-[#cfd9d4] p-12 text-center space-y-2">
+                <p className="text-base font-semibold text-[#0c1a17]">
+                  No matching change requests
+                </p>
+                <p className="text-sm text-[#465b55]">
+                  Log incoming client requests or adjust the active filters above.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {filteredRequests.map((cr, idx) => (
+                  <ChangeRequestCard
+                    key={cr.id}
+                    cr={cr}
+                    index={idx}
+                    currency={project.currency}
+                    isDemo={isDemo}
+                    sharingId={sharingId}
+                    copiedCrId={copiedCrId}
+                    deletingCrId={deletingCrId}
+                    onShare={handleShareForApproval}
+                    onCopyExisting={handleCopyExistingLink}
+                    onOpenHistory={setHistoryCr}
+                    onDelete={handleDeleteCr}
+                    onAttachmentsChange={loadProject}
+                  />
+                ))}
+              </div>
+            )}
+          </motion.section>
+        ) : (
+          <motion.section
+            key="tab-scope"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2 }}
+            className="space-y-5"
+          >
+            <form
+              onSubmit={handleAddScopeItem}
+              className="surface-card rounded-2xl border border-[#dfe6e3] p-4 flex flex-col sm:flex-row gap-3"
             >
-              {addingScope ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              ) : (
-                <Plus className="h-3.5 w-3.5" />
-              )}
-              Add Deliverable
-            </button>
-          </form>
+              <input
+                type="text"
+                required
+                aria-label="Deliverable title"
+                value={newScopeTitle}
+                onChange={(e) => setNewScopeTitle(e.target.value)}
+                placeholder="Deliverable title (e.g., Stripe checkout integration)"
+                className="flex-1 h-10 rounded-xl border border-[#d1dad6] bg-[#f7f9f8] px-3.5 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:bg-white focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-[#0f766e]/15"
+              />
+              <input
+                type="text"
+                aria-label="Optional deliverable note"
+                value={newScopeDesc}
+                onChange={(e) => setNewScopeDesc(e.target.value)}
+                placeholder="Optional note"
+                className="sm:w-64 h-10 rounded-xl border border-[#d1dad6] bg-[#f7f9f8] px-3.5 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:bg-white focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-[#0f766e]/15"
+              />
+              <button
+                type="submit"
+                disabled={addingScope}
+                className="btn-primary h-10 px-4 text-sm shrink-0"
+              >
+                {addingScope ? (
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <Plus className="h-4 w-4" aria-hidden="true" />
+                )}
+                Add Deliverable
+              </button>
+            </form>
 
-          {scopeItems.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#e2e7e4] bg-[#f7f9f8] p-10 text-center">
-              <p className="text-sm text-[#4a5d57]">
-                No baseline deliverables yet. Add originally agreed items above.
-              </p>
-            </div>
-          ) : (
-            <div className="rounded-xl border border-[#e2e7e4] bg-white divide-y divide-[#e2e7e4]">
-              {scopeItems.map((item) => (
-                <div
-                  key={item.id}
-                  className="p-4 flex items-start justify-between gap-3"
-                >
-                  <button
-                    type="button"
-                    onClick={() => handleToggleScope(item)}
-                    className="flex items-start gap-3 text-left flex-1 cursor-pointer"
+            {scopeItems.length === 0 ? (
+              <div className="surface-card rounded-2xl border border-dashed border-[#cfd9d4] p-12 text-center">
+                <p className="text-sm text-[#465b55]">
+                  No baseline deliverables yet. Add originally agreed items above.
+                </p>
+              </div>
+            ) : (
+              <div className="surface-card rounded-2xl border border-[#dfe6e3] divide-y divide-[#ebf0ed]">
+                {scopeItems.map((item) => (
+                  <div
+                    key={item.id}
+                    className="p-4 sm:p-5 flex items-start justify-between gap-3 hover:bg-[#fafcfb] transition-colors"
                   >
-                    {item.isCompleted ? (
-                      <CheckCircle2 className="h-4.5 w-4.5 text-[#0f766e] shrink-0 mt-0.5" />
-                    ) : (
-                      <Circle className="h-4.5 w-4.5 text-[#647871] shrink-0 mt-0.5" />
-                    )}
-                    <div>
-                      <p
-                        className={`text-sm font-medium ${
-                          item.isCompleted
-                            ? 'text-[#647871] line-through'
-                            : 'text-[#0c1a17]'
-                        }`}
-                      >
-                        {item.title}
-                      </p>
-                      {item.description && (
-                        <p className="text-xs text-[#647871] mt-0.5">
-                          {item.description}
-                        </p>
+                    <button
+                      type="button"
+                      onClick={() => handleToggleScope(item)}
+                      className="flex items-start gap-3 text-left flex-1 cursor-pointer"
+                    >
+                      {item.isCompleted ? (
+                        <CheckCircle2 className="h-5 w-5 text-[#0f766e] shrink-0 mt-0.5" aria-hidden="true" />
+                      ) : (
+                        <Circle className="h-5 w-5 text-[#9fb0a8] shrink-0 mt-0.5" aria-hidden="true" />
                       )}
-                    </div>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleDeleteScope(item.id)}
-                    className="text-[#647871] hover:text-rose-600 transition-colors p-1 cursor-pointer"
-                    aria-label={`Remove ${item.title}`}
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
-        </section>
-      )}
+                      <div>
+                        <p
+                          className={`text-[15px] font-medium ${
+                            item.isCompleted
+                              ? 'text-[#647871] line-through'
+                              : 'text-[#0c1a17]'
+                          }`}
+                        >
+                          {item.title}
+                        </p>
+                        {item.description && (
+                          <p className="text-sm text-[#465b55] mt-0.5">
+                            {item.description}
+                          </p>
+                        )}
+                      </div>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteScope(item.id)}
+                      className="text-[#647871] hover:text-rose-600 hover:bg-rose-50 transition-colors p-2 rounded-lg cursor-pointer"
+                      aria-label={`Remove ${item.title}`}
+                    >
+                      <Trash2 className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </motion.section>
+        )}
+      </AnimatePresence>
 
-      {crModalOpen && (
-        <NewChangeRequestModal
-          projectId={project.id}
-          currency={project.currency}
-          hourlyRateCents={project.hourlyRateCents}
-          onClose={() => setCrModalOpen(false)}
-          onCreated={loadProject}
-        />
-      )}
+      <AnimatePresence>
+        {crModalOpen && (
+          <NewChangeRequestModal
+            projectId={project.id}
+            currency={project.currency}
+            hourlyRateCents={project.hourlyRateCents}
+            onClose={() => setCrModalOpen(false)}
+            onCreated={loadProject}
+          />
+        )}
+      </AnimatePresence>
 
-      {historyCr && (
-        <AuditTrailDrawer
-          title={historyCr.title}
-          logs={historyCr.auditLogs}
-          onClose={() => setHistoryCr(null)}
-        />
-      )}
+      <AnimatePresence>
+        {historyCr && (
+          <AuditTrailDrawer
+            title={historyCr.title}
+            logs={historyCr.auditLogs}
+            onClose={() => setHistoryCr(null)}
+          />
+        )}
+      </AnimatePresence>
     </main>
   );
 }

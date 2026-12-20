@@ -1,5 +1,6 @@
-﻿import { redirect } from 'next/navigation';
+import { redirect } from 'next/navigation';
 import { getSessionUser } from '@/lib/auth';
+import { WorkspaceShell } from '@/components/workspace-shell';
 import { BillingSummaryClient } from '@/components/billing-summary-client';
 
 export default async function BillingSummaryPage({
@@ -15,10 +16,12 @@ export default async function BillingSummaryPage({
   const { id } = await params;
 
   return (
-    <BillingSummaryClient
-      projectId={id}
-      ownerName={user.name}
-      ownerBusiness={user.businessName}
-    />
+    <WorkspaceShell user={user}>
+      <BillingSummaryClient
+        projectId={id}
+        ownerName={user.name}
+        ownerBusiness={user.businessName}
+      />
+    </WorkspaceShell>
   );
 }

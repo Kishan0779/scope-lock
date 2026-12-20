@@ -89,7 +89,7 @@ export function AuthCard() {
         type="button"
         onClick={handleDemoLogin}
         disabled={demoLoading || loading}
-        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0f766e] hover:bg-[#115e59] text-white font-semibold text-sm h-11 px-4 transition-all shadow-sm hover:shadow-md disabled:opacity-60 cursor-pointer"
+        className="btn-primary w-full h-11 px-4 text-sm"
       >
         {demoLoading ? (
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -245,7 +245,7 @@ export function AuthCard() {
         <button
           type="submit"
           disabled={loading || demoLoading}
-          className="w-full h-10 rounded-lg border border-[#d5ddd9] bg-white hover:bg-[#f7f9f8] hover:border-[#0f766e]/40 text-[#0c1a17] text-sm font-medium transition-all disabled:opacity-60 inline-flex items-center justify-center gap-2 cursor-pointer"
+          className="btn-secondary w-full h-10 px-4 text-sm"
         >
           {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
           <span>{mode === 'login' ? 'Sign In' : 'Create Free Account'}</span>

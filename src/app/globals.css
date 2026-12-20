@@ -5,8 +5,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -30,7 +31,7 @@
 }
 
 :root {
-  --background: #ffffff;
+  --background: #f5f8f7;
   --foreground: #0c1a17;
   --card: #ffffff;
   --card-foreground: #0c1a17;
@@ -38,17 +39,17 @@
   --popover-foreground: #0c1a17;
   --primary: #0f766e;
   --primary-foreground: #ffffff;
-  --secondary: #f1f5f3;
+  --secondary: #edf2f0;
   --secondary-foreground: #0c1a17;
-  --muted: #f7f9f8;
-  --muted-foreground: #4a5d57;
+  --muted: #f4f7f6;
+  --muted-foreground: #465b55;
   --accent: #f0fdfa;
   --accent-foreground: #0f766e;
   --destructive: #e11d48;
-  --border: #e2e7e4;
-  --input: #d5ddd9;
+  --border: #dfe6e3;
+  --input: #d1dad6;
   --ring: #0f766e;
-  --radius: 0.625rem;
+  --radius: 0.75rem;
 }
 
 @layer base {
@@ -57,33 +58,179 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+    letter-spacing: -0.025em;
   }
   ::selection {
     background-color: rgba(15, 118, 110, 0.16);
     color: #0c1a17;
   }
   :focus-visible {
-    outline: 2px solid rgba(15, 118, 110, 0.6);
+    outline: 2px solid rgba(15, 118, 110, 0.65);
     outline-offset: 2px;
   }
 }
 
-/* Calm Fintech ambient grid & subtle teal wash */
-.bg-ambient-grid {
-  background-color: #fafcfb;
-  background-image:
-    radial-gradient(ellipse 65% 45% at 50% -10%, rgba(15, 118, 110, 0.08), transparent 70%),
-    radial-gradient(ellipse 40% 35% at 92% 12%, rgba(37, 99, 235, 0.05), transparent 70%),
-    linear-gradient(to right, rgba(12, 26, 23, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(12, 26, 23, 0.03) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+/* Tactile premium buttons — avoids flat AI slop */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(180deg, #138a80 0%, #0f766e 100%);
+  color: #ffffff;
+  font-weight: 600;
+  border: 1px solid #0d6660;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 1px 2px rgba(12, 26, 23, 0.12),
+    0 4px 10px -2px rgba(15, 118, 110, 0.28);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease,
+    background 180ms ease;
+  cursor: pointer;
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #117e75 0%, #0d655e 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 2px 4px rgba(12, 26, 23, 0.14),
+    0 8px 18px -4px rgba(15, 118, 110, 0.34);
+  transform: translateY(-1px);
+}
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0px) scale(0.985);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.16),
+    0 1px 2px rgba(12, 26, 23, 0.1);
+}
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f8f7 100%);
+  color: #0c1a17;
+  font-weight: 600;
+  border: 1px solid #d5ddd9;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(12, 26, 23, 0.05);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+  cursor: pointer;
+}
+.btn-secondary:hover:not(:disabled) {
+  border-color: #9cb4ab;
+  background: linear-gradient(180deg, #ffffff 0%, #ecf2ef 100%);
+  box-shadow: 0 3px 10px -2px rgba(12, 26, 23, 0.09);
+  transform: translateY(-1px);
+}
+.btn-secondary:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+.btn-secondary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-blue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 0.7rem;
+  background: linear-gradient(180deg, #eff6ff 0%, #e5effd 100%);
+  color: #1d4ed8;
+  font-weight: 600;
+  border: 1px solid #bfdbfe;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 1px 2px rgba(37, 99, 235, 0.08);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease;
+  cursor: pointer;
+}
+.btn-blue:hover:not(:disabled) {
+  border-color: #93c5fd;
+  background: linear-gradient(180deg, #e5effd 0%, #d8e7fc 100%);
+  box-shadow: 0 3px 10px -2px rgba(37, 99, 235, 0.16);
+  transform: translateY(-1px);
+}
+.btn-blue:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+.btn-blue:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Calm Fintech ambient canvas */
+.bg-ambient-grid {
+  background-color: #f6f9f8;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 50% -10%, rgba(15, 118, 110, 0.09), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 92% 12%, rgba(37, 99, 235, 0.06), transparent 70%),
+    radial-gradient(rgba(12, 26, 23, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+/* Layered elevated card surface */
 .surface-card {
   background-color: #ffffff;
   box-shadow:
     0 1px 2px rgba(12, 26, 23, 0.04),
-    0 4px 14px rgba(12, 26, 23, 0.03);
+    0 6px 18px -6px rgba(12, 26, 23, 0.06);
+}
+
+/* Shimmer skeleton animation */
+@keyframes sl-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #edf2f0 25%,
+    #f7faf9 50%,
+    #edf2f0 75%
+  );
+  background-size: 200% 100%;
+  animation: sl-shimmer 1.5s ease-in-out infinite;
+}
+
+/* Premium fading divider line */
+.hairline-fade {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(15, 118, 110, 0.16) 15%,
+    rgba(12, 26, 23, 0.1) 50%,
+    rgba(15, 118, 110, 0.16) 85%,
+    transparent 100%
+  );
 }
 
 /* Refined light scrollbar */
@@ -92,14 +239,14 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f7f9f8;
+  background: #f4f7f6;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5d0;
+  background: #c5d1cc;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9fb0a8;
+  background: #97a9a1;
 }
 
 @media (prefers-reduced-motion: reduce) {

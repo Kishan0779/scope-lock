@@ -31,7 +31,7 @@ interface PaletteItem {
   onSelect: () => void | Promise<void>;
 }
 
-export function CommandPalette() {
+export function CommandPalette({ compact = false }: { compact?: boolean }) {
   const router = useRouter();
   const { toast } = useToast();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -168,14 +168,23 @@ export function CommandPalette() {
       <button
         type="button"
         onClick={() => { setQuery(''); setActiveIndex(0); setOpen(true); }}
-        className="inline-flex items-center gap-2 rounded-lg border border-[#e2e7e4] bg-[#f7f9f8] hover:bg-[#eef2f0] hover:border-[#c8d3cd] px-2.5 h-8 text-xs text-[#4a5d57] hover:text-[#0c1a17] transition-all cursor-pointer"
+        title="Search projects & actions (Ctrl+K)"
+        className={`inline-flex items-center rounded-xl border border-[#dce4e0] bg-[#f4f7f6] hover:bg-white hover:border-[#0f766e]/40 text-sm text-[#465b55] hover:text-[#0c1a17] transition-all cursor-pointer shadow-[0_1px_2px_rgba(12,26,23,0.03)] ${
+          compact
+            ? 'h-9 w-9 justify-center'
+            : 'w-full justify-between px-3 h-9.5'
+        }`}
         aria-label="Open command palette"
       >
-        <Search className="h-3.5 w-3.5" aria-hidden="true" />
-        <span className="hidden sm:inline">Search...</span>
-        <kbd className="hidden sm:inline-flex items-center rounded border border-[#e2e7e4] bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#4a5d57]">
-          Ctrl K
-        </kbd>
+        <span className="inline-flex items-center gap-2">
+          <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+          {!compact && <span className="text-[13px] font-medium">Search...</span>}
+        </span>
+        {!compact && (
+          <kbd className="inline-flex items-center rounded-md border border-[#d5ddd9] bg-white px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#465b55]">
+            Ctrl K
+          </kbd>
+        )}
       </button>
 
       {open && (

@@ -1,9 +1,17 @@
 ﻿'use client';
 
 import React, { useState } from 'react';
-import { Loader2, X } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Calculator, FilePlus2, Loader2, Tag, X } from 'lucide-react';
 import { calculateExtraCostCents, formatCents } from '@/lib/money';
 import { useEscapeKey } from '@/lib/use-escape-key';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from './ui/select';
 import { useToast } from './toast-provider';
 
 interface NewChangeRequestModalProps {
@@ -73,36 +81,48 @@ export function NewChangeRequestModal({
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0c1a17]/30 backdrop-blur-xs p-4"
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0c1a17]/35 backdrop-blur-xs p-4"
       onClick={onClose}
     >
-      <div
+      <motion.div
         role="dialog"
         aria-modal="true"
         aria-labelledby="cr-modal-title"
+        initial={{ opacity: 0, scale: 0.96, y: 10 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.96, y: 10 }}
+        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
         onClick={(e) => e.stopPropagation()}
-        className="surface-card w-full max-w-lg rounded-2xl border border-[#e2e7e4] shadow-2xl overflow-hidden"
+        className="surface-card w-full max-w-lg rounded-2xl border border-[#dfe6e3] shadow-[0_24px_70px_rgba(12,26,23,0.18)] overflow-hidden"
       >
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#e2e7e4]">
-          <h2 id="cr-modal-title" className="text-base font-semibold text-[#0c1a17]">
-            Log Change Request
-          </h2>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#ebf0ed]">
+          <div className="flex items-center gap-2.5">
+            <div className="h-8 w-8 rounded-lg bg-teal-50 border border-teal-200 flex items-center justify-center text-[#0f766e]">
+              <FilePlus2 className="h-4 w-4" aria-hidden="true" />
+            </div>
+            <h2 id="cr-modal-title" className="text-lg font-bold text-[#0c1a17]">
+              Log Change Request
+            </h2>
+          </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-[#4a5d57] hover:text-[#0c1a17] p-1.5 rounded-lg hover:bg-[#f1f5f3] transition-colors cursor-pointer"
+            className="text-[#465b55] hover:text-[#0c1a17] p-1.5 rounded-lg hover:bg-[#f1f5f3] transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-5 space-y-4">
+        <form onSubmit={handleSubmit} className="p-6 space-y-4">
           <div>
             <label
               htmlFor="cr-title"
-              className="block text-xs font-medium text-[#0c1a17] mb-1.5"
+              className="block text-sm font-medium text-[#0c1a17] mb-1.5"
             >
               Request Title
             </label>
@@ -114,14 +134,14 @@ export function NewChangeRequestModal({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Add Apple Pay express checkout button"
-              className="w-full h-10 rounded-lg border border-[#d5ddd9] bg-[#f7f9f8] hover:border-[#b5c2bc] px-3 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:bg-white focus:border-[#0f766e] focus:outline-none"
+              className="w-full h-10 rounded-xl border border-[#d1dad6] bg-[#f7f9f8] hover:border-[#0f766e]/50 px-3.5 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:bg-white focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-[#0f766e]/15"
             />
           </div>
 
           <div>
             <label
               htmlFor="cr-description"
-              className="block text-xs font-medium text-[#0c1a17] mb-1.5"
+              className="block text-sm font-medium text-[#0c1a17] mb-1.5"
             >
               Description &amp; Scope Rationale
             </label>
@@ -132,36 +152,37 @@ export function NewChangeRequestModal({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Explain what the client asked for and why it falls outside the original agreement..."
-              className="w-full rounded-lg border border-[#d5ddd9] bg-[#f7f9f8] hover:border-[#b5c2bc] p-3 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:bg-white focus:border-[#0f766e] focus:outline-none resize-none"
+              className="w-full rounded-xl border border-[#d1dad6] bg-[#f7f9f8] hover:border-[#0f766e]/50 p-3.5 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:bg-white focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-[#0f766e]/15 resize-none"
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label
-                htmlFor="cr-classification"
-                className="block text-xs font-medium text-[#0c1a17] mb-1.5"
-              >
+              <label className="flex items-center gap-1.5 text-sm font-medium text-[#0c1a17] mb-1.5">
+                <Tag className="h-3.5 w-3.5 text-[#647871]" aria-hidden="true" />
                 Classification
               </label>
-              <select
-                id="cr-classification"
+              <Select
                 value={classification}
-                onChange={(e) =>
-                  setClassification(
-                    e.target.value as 'out_of_scope' | 'in_scope'
-                  )
+                onValueChange={(v) =>
+                  setClassification(v as 'out_of_scope' | 'in_scope')
                 }
-                className="w-full h-10 rounded-lg border border-[#d5ddd9] bg-[#f7f9f8] hover:border-[#b5c2bc] px-3 text-sm text-[#0c1a17] focus:bg-white focus:border-[#0f766e] focus:outline-none"
               >
-                <option value="out_of_scope">Out of Scope (Billable)</option>
-                <option value="in_scope">In Scope (Included)</option>
-              </select>
+                <SelectTrigger className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="out_of_scope">
+                    Out of Scope (Billable)
+                  </SelectItem>
+                  <SelectItem value="in_scope">In Scope (Included)</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
             <div>
               <label
                 htmlFor="cr-hours"
-                className="block text-xs font-medium text-[#0c1a17] mb-1.5"
+                className="block text-sm font-medium text-[#0c1a17] mb-1.5"
               >
                 Estimated Hours
               </label>
@@ -172,17 +193,17 @@ export function NewChangeRequestModal({
                 step="0.25"
                 value={hours}
                 onChange={(e) => setHours(e.target.value)}
-                className="w-full h-10 rounded-lg border border-[#d5ddd9] bg-[#f7f9f8] hover:border-[#b5c2bc] px-3 text-sm font-mono text-[#0c1a17] focus:bg-white focus:border-[#0f766e] focus:outline-none"
+                className="w-full h-10 rounded-xl border border-[#d1dad6] bg-[#f7f9f8] hover:border-[#0f766e]/50 px-3.5 text-sm font-mono text-[#0c1a17] focus:bg-white focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-[#0f766e]/15"
               />
             </div>
           </div>
 
-          <div className="rounded-xl border border-teal-200 bg-teal-50/70 px-4 py-3 flex items-center justify-between gap-2">
-            <span className="text-xs text-[#334640]">
-              Calculated Extra Cost ({Number(hours) || 0}h &times;{' '}
-              {formatCents(hourlyRateCents, currency)}/hr)
+          <div className="rounded-xl border border-teal-200 bg-teal-50/75 px-4 py-3 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-2 text-sm text-[#334640]">
+              <Calculator className="h-4 w-4 text-[#0f766e]" aria-hidden="true" />
+              {Number(hours) || 0}h &times; {formatCents(hourlyRateCents, currency)}/hr
             </span>
-            <span className="font-mono text-sm font-bold text-[#0f766e] tabular-nums">
+            <span className="font-mono text-base font-bold text-[#0f766e] tabular-nums">
               {formatCents(previewCostCents, currency)}
             </span>
           </div>
@@ -190,7 +211,7 @@ export function NewChangeRequestModal({
           {error && (
             <p
               role="alert"
-              className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700"
+              className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700"
             >
               {error}
             </p>
@@ -200,21 +221,23 @@ export function NewChangeRequestModal({
             <button
               type="button"
               onClick={onClose}
-              className="h-9 px-4 rounded-lg border border-[#e2e7e4] text-xs font-medium text-[#0c1a17] hover:bg-[#f1f5f3] transition-colors cursor-pointer"
+              className="btn-secondary h-10 px-4 text-sm"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="h-9 px-4 rounded-lg bg-[#0f766e] hover:bg-[#115e59] text-white text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-60 transition-colors cursor-pointer"
+              className="btn-primary h-10 px-5 text-sm"
             >
-              {submitting && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />}
+              {submitting && (
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              )}
               Save Request
             </button>
           </div>
         </form>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

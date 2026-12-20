@@ -18,7 +18,7 @@ export default async function HomePage() {
   return (
     <div className="min-h-screen flex flex-col bg-ambient-grid text-[#0c1a17]">
       <header className="border-b border-[#e2e7e4] bg-white/85 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="h-7 w-7 rounded-lg bg-[#0f766e] flex items-center justify-center text-white shadow-sm">
               <Lock className="h-3.5 w-3.5" aria-hidden="true" />
@@ -34,13 +34,13 @@ export default async function HomePage() {
       </header>
 
       <main id="main-content" className="flex-1 flex items-center">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-16 w-full grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 w-full grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-medium text-[#0f766e]">
               Stop losing revenue to &ldquo;one quick tweak&rdquo;
             </span>
 
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#0c1a17] leading-[1.1]">
+            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-[#0c1a17] leading-[1.1]">
               Turn scope creep into{' '}
               <span className="bg-gradient-to-r from-[#0f766e] to-[#2563eb] bg-clip-text text-transparent">
                 signed-off extras
