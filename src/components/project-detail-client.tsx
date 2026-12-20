@@ -112,7 +112,16 @@ export function ProjectDetailClient({
 
   const [crModalOpen, setCrModalOpen] = useState(false);
   const [sharingId, setSharingId] = useState<string | null>(null);
-  
+  const [copiedCrId, setCopiedCrId] = useState<string | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  function markCopied(id: string) {
+    setCopiedCrId(id);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => {
+      setCopiedCrId((prev) => (prev === id ? null : prev));
+    }, 2000);
+  }
   const [deletingCrId, setDeletingCrId] = useState<string | null>(null);
   const [historyCr, setHistoryCr] = useState<ChangeRequestData | null>(null);
 
@@ -238,6 +247,7 @@ export function ProjectDetailClient({
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(link).catch(() => {});
       }
+      markCopied(cr.id);
       toast('Client approval link copied to clipboard!', 'success');
       await loadProject();
     } catch {
@@ -251,6 +261,7 @@ export function ProjectDetailClient({
     const link = `${window.location.origin}/approve/${token}`;
     try {
       await navigator.clipboard.writeText(link);
+      markCopied(crId);
       toast('Approval link copied!', 'success');
     } catch {
       toast(link, 'info');
@@ -584,20 +595,20 @@ export function ProjectDetailClient({
                             onClick={() => handleShareForApproval(cr)}
                             disabled={sharingId === cr.id}
                             className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border text-xs font-medium transition-all duration-200 disabled:opacity-50 cursor-pointer ${
-                              false
+                              copiedCrId === cr.id
                                 ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200 shadow-[0_0_14px_rgba(16,185,129,0.22)]'
                                 : 'bg-sky-500/15 hover:bg-sky-500/25 border-sky-500/30 text-sky-300'
                             }`}
                           >
                             {sharingId === cr.id ? (
                               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-                            ) : false ? (
+                            ) : copiedCrId === cr.id ? (
                               <Check className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
                             ) : (
                               <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
                             )}
                             <span>
-                              {false
+                              {copiedCrId === cr.id
                                 ? 'Copied!'
                                 : cr.approvalToken
                                   ? 'Copy Approval Link'
@@ -612,17 +623,17 @@ export function ProjectDetailClient({
                               handleCopyExistingLink(cr.id, cr.approvalToken!)
                             }
                             className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border text-xs font-medium transition-all duration-200 cursor-pointer ${
-                              false
+                              copiedCrId === cr.id
                                 ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200 shadow-[0_0_14px_rgba(16,185,129,0.22)]'
                                 : 'border-[#242b35] bg-[#0b0d10] hover:bg-[#1b212b] text-zinc-300'
                             }`}
                           >
-                            {false ? (
+                            {copiedCrId === cr.id ? (
                               <Check className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
                             ) : (
                               <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                             )}
-                            {false ? 'Copied!' : 'Copy Receipt Link'}
+                            {copiedCrId === cr.id ? 'Copied!' : 'Copy Receipt Link'}
                           </button>
                         )}
                         <button
