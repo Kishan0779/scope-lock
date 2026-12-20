@@ -116,3 +116,33 @@ export const presignAttachmentSchema = z.object({
 export const confirmAttachmentSchema = presignAttachmentSchema.extend({
   storageKey: z.string().trim().min(1, 'Storage key is required').max(512),
 });
+
+// --- Profile & Avatar Schemas ---
+export const ALLOWED_AVATAR_MIME_TYPES = [
+  'image/png',
+  'image/jpeg',
+  'image/webp',
+] as const;
+
+export const MAX_AVATAR_SIZE_BYTES = 2 * 1024 * 1024; // 2 MB
+
+export const updateProfileSchema = z.object({
+  name: z.string().trim().min(2, 'Full name is required').max(120),
+  businessName: z.string().trim().max(160).optional().or(z.literal('')),
+});
+
+export const presignAvatarSchema = z.object({
+  fileName: z.string().trim().min(1, 'File name is required').max(255),
+  mimeType: z.enum(ALLOWED_AVATAR_MIME_TYPES, {
+    message: 'Only PNG, JPEG, and WEBP images are allowed',
+  }),
+  sizeBytes: z
+    .number()
+    .int()
+    .positive()
+    .max(MAX_AVATAR_SIZE_BYTES, 'Profile picture must be 2 MB or less'),
+});
+
+export const confirmAvatarSchema = z.object({
+  storageKey: z.string().trim().min(1, 'Storage key is required').max(512),
+});

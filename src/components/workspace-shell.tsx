@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { CommandPalette } from './command-palette';
+import { UserAvatar } from './user-avatar';
 import { useToast } from './toast-provider';
 
 interface SidebarProject {
@@ -30,6 +31,7 @@ interface WorkspaceShellProps {
     name: string;
     email: string;
     businessName: string | null;
+    avatarUrl?: string | null;
     isDemo: boolean;
   };
   initialProjects?: SidebarProject[];
@@ -47,6 +49,32 @@ export function WorkspaceShell({ user, initialProjects = [], children }: Workspa
   const [mobileOpen, setMobileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [projects, setProjects] = useState<SidebarProject[]>(initialProjects);
+  const [currentUser, setCurrentUser] = useState(user);
+
+  useEffect(() => {
+    function handleProfileUpdated(e: Event) {
+      const detail = (e as CustomEvent<{
+        name?: string;
+        businessName?: string | null;
+        avatarUrl?: string | null;
+      }>).detail;
+      if (!detail) return;
+      setCurrentUser((prev) => ({
+        ...prev,
+        ...(detail.name !== undefined ? { name: detail.name } : {}),
+        ...(detail.businessName !== undefined
+          ? { businessName: detail.businessName }
+          : {}),
+        ...(detail.avatarUrl !== undefined
+          ? { avatarUrl: detail.avatarUrl }
+          : {}),
+      }));
+    }
+    window.addEventListener('scopelock:profile-updated', handleProfileUpdated);
+    return () => {
+      window.removeEventListener('scopelock:profile-updated', handleProfileUpdated);
+    };
+  }, []);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => {
@@ -102,12 +130,7 @@ export function WorkspaceShell({ user, initialProjects = [], children }: Workspa
     }
   }
 
-  const initials = user.name
-    .split(' ')
-    .map((n) => n[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase();
+
 
   const renderNavContent = (isCompact: boolean, closeMobile?: () => void) => (
     <div className="flex h-full flex-col">
@@ -132,7 +155,7 @@ export function WorkspaceShell({ user, initialProjects = [], children }: Workspa
                 ScopeLock
               </p>
               <p className="text-[11px] font-medium text-[#465b55] truncate">
-                {user.businessName || 'Client Scope OS'}
+                {currentUser.businessName || 'Client Scope OS'}
               </p>
             </div>
           )}
@@ -273,25 +296,34 @@ export function WorkspaceShell({ user, initialProjects = [], children }: Workspa
           </div>
         )}
 
-        <div
-          className={`flex items-center gap-2.5 ${
-            isCompact ? 'justify-center' : 'px-1'
+        <Link
+          href="/profile"
+          onClick={closeMobile}
+          title="Profile Settings"
+          className={`flex items-center gap-2.5 rounded-xl p-1.5 transition-colors ${
+            isCompact ? 'justify-center' : ''
+          } ${
+            pathname === '/profile'
+              ? 'bg-[#f0fdfa] ring-1 ring-inset ring-[#99f6e4]'
+              : 'hover:bg-[#f1f5f3]'
           }`}
         >
-          <div className="h-8 w-8 rounded-full bg-gradient-to-br from-[#0f766e] to-[#2563eb] text-white text-xs font-bold flex items-center justify-center shrink-0">
-            {initials}
-          </div>
+          <UserAvatar
+            name={currentUser.name}
+            avatarUrl={currentUser.avatarUrl}
+            size="sm"
+          />
           {!isCompact && (
             <div className="min-w-0 flex-1 leading-tight">
               <p className="text-xs font-semibold text-[#0c1a17] truncate">
-                {user.name}
+                {currentUser.name}
               </p>
               <p className="text-[11px] text-[#465b55] truncate">
-                {user.email}
+                {currentUser.email}
               </p>
             </div>
           )}
-        </div>
+        </Link>
 
         <button
           type="button"

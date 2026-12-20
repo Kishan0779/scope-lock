@@ -55,6 +55,11 @@ function getTigrisClient(): { client: S3Client; bucket: string } {
 /**
  * Generate a collision-free object key decoupled from bucket/domain names.
  */
+export function buildAvatarStorageKey(userId: string, mimeType: string): string {
+  const ext = MIME_EXTENSION_MAP[mimeType] || 'png';
+  return `avatars/${userId}/${crypto.randomUUID()}.${ext}`;
+}
+
 export function buildStorageKey(projectId: string, mimeType: string): string {
   const ext = MIME_EXTENSION_MAP[mimeType] || 'bin';
   return `projects/${projectId}/${crypto.randomUUID()}.${ext}`;

@@ -4,6 +4,7 @@ import { cookies } from 'next/headers';
 import { eq } from 'drizzle-orm';
 import { db } from '@/db';
 import { users } from '@/db/schema';
+import { createPresignedDownloadUrl } from './storage';
 
 export const SESSION_COOKIE_NAME = 'scopelock_session';
 export const DEMO_USER_EMAIL = 'demo@scopelock.dev';
@@ -120,6 +121,7 @@ export async function getSessionUser() {
       email: users.email,
       name: users.name,
       businessName: users.businessName,
+      avatarKey: users.avatarKey,
       createdAt: users.createdAt,
     })
     .from(users)
@@ -128,8 +130,23 @@ export async function getSessionUser() {
 
   if (!user) return null;
 
+  let avatarUrl: string | null = null;
+  if (user.avatarKey) {
+    try {
+      avatarUrl = await createPresignedDownloadUrl(user.avatarKey);
+    } catch {
+      avatarUrl = null;
+    }
+  }
+
   return {
-    ...user,
+    id: user.id,
+    email: user.email,
+    name: user.name,
+    businessName: user.businessName,
+    avatarKey: user.avatarKey,
+    avatarUrl,
+    createdAt: user.createdAt,
     isDemo: isDemoEmail(user.email),
   };
 }

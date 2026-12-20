@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   LogOut,
   Search,
+  User,
 } from 'lucide-react';
 import { formatCents } from '@/lib/money';
 import { useToast } from './toast-provider';
@@ -88,6 +89,17 @@ export function CommandPalette({ compact = false }: { compact?: boolean }) {
         onSelect: () => {
           setOpen(false);
           router.push('/dashboard');
+        },
+      },
+      {
+        id: 'nav-profile',
+        group: 'Navigation',
+        label: 'Profile Settings',
+        sublabel: 'Update name, studio & profile picture',
+        icon: <User className="h-4 w-4 text-[#0f766e]" aria-hidden="true" />,
+        onSelect: () => {
+          setOpen(false);
+          router.push('/profile');
         },
       },
       {
