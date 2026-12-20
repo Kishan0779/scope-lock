@@ -1,6 +1,5 @@
-import { redirect } from 'next/navigation';
+﻿import { redirect } from 'next/navigation';
 import { getSessionUser } from '@/lib/auth';
-import { WorkspaceShell } from '@/components/workspace-shell';
 import { ProjectDetailClient } from '@/components/project-detail-client';
 
 export default async function ProjectDetailPage({
@@ -15,9 +14,5 @@ export default async function ProjectDetailPage({
 
   const { id } = await params;
 
-  return (
-    <WorkspaceShell user={user}>
-      <ProjectDetailClient projectId={id} isDemo={user.isDemo} />
-    </WorkspaceShell>
-  );
+  return <ProjectDetailClient projectId={id} isDemo={user.isDemo} />;
 }

@@ -233,6 +233,7 @@ export function ProjectDetailClient({
       }
       markCopied(cr.id);
       toast('Client approval link copied to clipboard!', 'success');
+      window.dispatchEvent(new Event('scopelock:projects-updated'));
       await loadProject();
     } catch {
       toast('Network error generating link.', 'error');
@@ -260,6 +261,7 @@ export function ProjectDetailClient({
       });
       if (!res.ok) throw new Error();
       toast('Change request deleted.', 'success');
+      window.dispatchEvent(new Event('scopelock:projects-updated'));
       await loadProject();
     } catch {
       toast('Could not delete change request.', 'error');

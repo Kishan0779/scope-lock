@@ -32,12 +32,13 @@ interface WorkspaceShellProps {
     businessName: string | null;
     isDemo: boolean;
   };
+  initialProjects?: SidebarProject[];
   children: React.ReactNode;
 }
 
 const STORAGE_KEY = 'scopelock_sidebar_collapsed';
 
-export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
+export function WorkspaceShell({ user, initialProjects = [], children }: WorkspaceShellProps) {
   const pathname = usePathname();
   const router = useRouter();
   const { toast } = useToast();
@@ -45,7 +46,7 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
-  const [projects, setProjects] = useState<SidebarProject[]>([]);
+  const [projects, setProjects] = useState<SidebarProject[]>(initialProjects);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => {
@@ -60,7 +61,7 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
+    async function refreshProjects() {
       try {
         const res = await fetch('/api/projects');
         if (!res.ok) return;
@@ -69,11 +70,13 @@ export function WorkspaceShell({ user, children }: WorkspaceShellProps) {
       } catch {
         // Non-blocking
       }
-    })();
+    }
+    window.addEventListener('scopelock:projects-updated', refreshProjects);
     return () => {
       cancelled = true;
+      window.removeEventListener('scopelock:projects-updated', refreshProjects);
     };
-  }, [pathname]);
+  }, []);
 
   function toggleCollapsed() {
     setCollapsed((prev) => {

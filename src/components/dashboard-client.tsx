@@ -160,6 +160,7 @@ export function DashboardClient({ userName }: { userName: string }) {
       }
 
       toast('Project created!', 'success');
+      window.dispatchEvent(new Event('scopelock:projects-updated'));
       setModalOpen(false);
       setName('');
       setClientName('');
