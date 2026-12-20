@@ -15,7 +15,7 @@ export function BrandLoader({
       role="status"
       aria-live="polite"
       className={`flex flex-col items-center justify-center gap-4 ${
-        fullScreen ? 'min-h-screen bg-[#f5f8f7]' : 'py-20 w-full'
+        fullScreen ? 'min-h-screen w-full bg-[#f5f8f7]' : 'min-h-[calc(100vh-4rem)] w-full'
       }`}
     >
       <div className="relative h-14 w-14 flex items-center justify-center">
