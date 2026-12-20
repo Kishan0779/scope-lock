@@ -16,6 +16,7 @@ import {
   type SupportedCurrency,
 } from '@/lib/money';
 import { useEscapeKey } from '@/lib/use-escape-key';
+import { VerdictBanner } from './verdict-banner';
 import { useToast } from './toast-provider';
 
 interface ProjectSummary {
@@ -176,6 +177,30 @@ export function DashboardClient({ userName }: { userName: string }) {
           <span>New Project</span>
         </button>
       </div>
+
+      {/* Verdict-First Action Banner */}
+      {!loading && projects.length > 0 && (() => {
+        const pendingProject = projects.find((p) => p.counts.pendingApproval > 0);
+        const totalPendingCount = projects.reduce((sum, p) => sum + p.counts.pendingApproval, 0);
+        if (totalPendingCount > 0 && pendingProject) {
+          return (
+            <VerdictBanner
+              tone="pending"
+              title={`${totalPendingCount} change request${totalPendingCount === 1 ? '' : 's'} (${formatCents(totals.pending)}) awaiting client sign-off`}
+              description={`Next up: ${pendingProject.name} (${pendingProject.clientName}).`}
+              actionLabel="Review pending"
+              actionHref={`/projects/${pendingProject.id}`}
+            />
+          );
+        }
+        return (
+          <VerdictBanner
+            tone="clear"
+            title="All scope changes are settled"
+            description="No pending client approvals across your active projects."
+          />
+        );
+      })()}
 
       {/* Portfolio KPI Cards */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">

@@ -26,6 +26,7 @@ import {
   type AuditLogEntry,
 } from './audit-trail-drawer';
 import { NewChangeRequestModal } from './new-change-request-modal';
+import { VerdictBanner } from './verdict-banner';
 import { useToast } from './toast-provider';
 
 interface ProjectData {
@@ -373,6 +374,49 @@ export function ProjectDetailClient({
           </div>
         </div>
       </div>
+
+      {/* Verdict-First Action Banner */}
+      {(() => {
+        const pendingCrs = changeRequests.filter((cr) => cr.status === 'pending_approval');
+        const draftCrs = changeRequests.filter((cr) => cr.status === 'draft');
+        if (pendingCrs.length > 0) {
+          return (
+            <VerdictBanner
+              tone="pending"
+              title={`${pendingCrs.length} request${pendingCrs.length === 1 ? '' : 's'} (${formatCents(budget.pendingExposureCents, project.currency)}) awaiting client sign-off`}
+              description="Filter pending items to copy or follow up on the approval link."
+              actionLabel="Show pending"
+              onAction={() => {
+                setActiveTab('requests');
+                setStatusFilter('pending_approval');
+                setClassFilter('all');
+              }}
+            />
+          );
+        }
+        if (draftCrs.length > 0) {
+          return (
+            <VerdictBanner
+              tone="draft"
+              title={`${draftCrs.length} draft request${draftCrs.length === 1 ? '' : 's'} ready to send`}
+              description="Share a zero-login approval link so your client can sign off."
+              actionLabel="Show drafts"
+              onAction={() => {
+                setActiveTab('requests');
+                setStatusFilter('draft');
+                setClassFilter('all');
+              }}
+            />
+          );
+        }
+        return (
+          <VerdictBanner
+            tone="clear"
+            title="All change requests are resolved"
+            description="No pending client approvals or unsent drafts on this project."
+          />
+        );
+      })()}
 
       {/* Live Budget Impact */}
       <section className="space-y-3">
