@@ -1,0 +1,282 @@
+﻿'use client';
+
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import {
+  ArrowRight,
+  CornerDownLeft,
+  FileDown,
+  FolderKanban,
+  LayoutDashboard,
+  LogOut,
+  Search,
+} from 'lucide-react';
+import { formatCents } from '@/lib/money';
+import { useToast } from './toast-provider';
+
+interface PaletteProject {
+  id: string;
+  name: string;
+  clientName: string;
+  currency: string;
+  budget: { updatedTotalCents: number };
+}
+
+interface PaletteItem {
+  id: string;
+  group: 'Navigation' | 'Projects' | 'Billing Summaries';
+  label: string;
+  sublabel?: string;
+  icon: React.ReactNode;
+  onSelect: () => void | Promise<void>;
+}
+
+export function CommandPalette() {
+  const router = useRouter();
+  const { toast } = useToast();
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [projects, setProjects] = useState<PaletteProject[]>([]);
+
+  // Global Cmd+K / Ctrl+K shortcut
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setOpen((prev) => { if (!prev) { setQuery(''); setActiveIndex(0); } return !prev; });
+      } else if (e.key === 'Escape' && open) {
+        e.preventDefault();
+        setOpen(false);
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [open]);
+
+  // Fetch projects & reset query when palette opens
+  useEffect(() => {
+    if (!open) return;
+    setTimeout(() => inputRef.current?.focus(), 0);
+
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch('/api/projects');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!cancelled) setProjects(data.projects || []);
+      } catch {
+        // Silent fail — navigation items remain usable
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [open]);
+
+  const items = useMemo<PaletteItem[]>(() => {
+    const base: PaletteItem[] = [
+      {
+        id: 'nav-dashboard',
+        group: 'Navigation',
+        label: 'Go to Dashboard',
+        sublabel: 'Portfolio KPIs & projects overview',
+        icon: <LayoutDashboard className="h-4 w-4 text-emerald-400" aria-hidden="true" />,
+        onSelect: () => {
+          setOpen(false);
+          router.push('/dashboard');
+        },
+      },
+      {
+        id: 'nav-logout',
+        group: 'Navigation',
+        label: 'Sign out',
+        sublabel: 'End current session',
+        icon: <LogOut className="h-4 w-4 text-rose-400" aria-hidden="true" />,
+        onSelect: async () => {
+          setOpen(false);
+          try {
+            await fetch('/api/auth/logout', { method: 'POST' });
+            router.push('/');
+            router.refresh();
+          } catch {
+            toast('Could not sign out.', 'error');
+          }
+        },
+      },
+    ];
+
+    const projectItems: PaletteItem[] = projects.map((p) => ({
+      id: `proj-${p.id}`,
+      group: 'Projects',
+      label: p.name,
+      sublabel: `${p.clientName} • ${formatCents(p.budget.updatedTotalCents, p.currency)}`,
+      icon: <FolderKanban className="h-4 w-4 text-sky-400" aria-hidden="true" />,
+      onSelect: () => {
+        setOpen(false);
+        router.push(`/projects/${p.id}`);
+      },
+    }));
+
+    const summaryItems: PaletteItem[] = projects.map((p) => ({
+      id: `sum-${p.id}`,
+      group: 'Billing Summaries',
+      label: `Billing Summary: ${p.name}`,
+      sublabel: 'Print-ready PDF & CSV export',
+      icon: <FileDown className="h-4 w-4 text-amber-400" aria-hidden="true" />,
+      onSelect: () => {
+        setOpen(false);
+        router.push(`/projects/${p.id}/summary`);
+      },
+    }));
+
+    const all = [...projectItems, ...summaryItems, ...base];
+    const q = query.trim().toLowerCase();
+    if (!q) return all;
+    return all.filter(
+      (item) =>
+        item.label.toLowerCase().includes(q) ||
+        (item.sublabel && item.sublabel.toLowerCase().includes(q)) ||
+        item.group.toLowerCase().includes(q)
+    );
+  }, [projects, query, router, toast]);
+
+  const safeActiveIndex = Math.min(activeIndex, Math.max(items.length - 1, 0));
+
+  function handleInputKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setActiveIndex((prev) =>
+        items.length === 0 ? 0 : (prev + 1) % items.length
+      );
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActiveIndex((prev) =>
+        items.length === 0 ? 0 : (prev - 1 + items.length) % items.length
+      );
+    } else if (e.key === 'Enter' && items[safeActiveIndex]) {
+      e.preventDefault();
+      items[safeActiveIndex].onSelect();
+    }
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => { setQuery(''); setActiveIndex(0); setOpen(true); }}
+        className="inline-flex items-center gap-2 rounded-lg border border-[#242b35] bg-[#13171e] hover:bg-[#1b212b] hover:border-zinc-600 px-2.5 h-8 text-xs text-zinc-400 hover:text-zinc-200 transition-all cursor-pointer"
+        aria-label="Open command palette"
+      >
+        <Search className="h-3.5 w-3.5" aria-hidden="true" />
+        <span className="hidden sm:inline">Search...</span>
+        <kbd className="hidden sm:inline-flex items-center rounded border border-[#242b35] bg-[#0b0d10] px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">
+          Ctrl K
+        </kbd>
+      </button>
+
+      {open && (
+        <div
+          className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] bg-black/70 backdrop-blur-sm px-4"
+          onClick={() => setOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Command palette"
+            onClick={(e) => e.stopPropagation()}
+            className="surface-card w-full max-w-lg rounded-2xl border border-[#242b35] shadow-[0_24px_80px_rgba(0,0,0,0.65)] overflow-hidden"
+          >
+            {/* Search Input */}
+            <div className="flex items-center gap-3 px-4 border-b border-[#242b35]">
+              <Search className="h-4 w-4 text-zinc-400 shrink-0" aria-hidden="true" />
+              <input
+                ref={inputRef}
+                type="text"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setActiveIndex(0);
+                }}
+                onKeyDown={handleInputKeyDown}
+                placeholder="Jump to a project, billing summary, or action..."
+                aria-label="Search commands and projects"
+                className="flex-1 h-12 bg-transparent text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none"
+              />
+              <kbd className="rounded border border-[#242b35] bg-[#0b0d10] px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">
+                ESC
+              </kbd>
+            </div>
+
+            {/* Results */}
+            <div className="max-h-72 overflow-y-auto p-2" role="listbox">
+              {items.length === 0 ? (
+                <p className="py-8 text-center text-xs text-zinc-400">
+                  No matching projects or commands for &ldquo;{query}&rdquo;.
+                </p>
+              ) : (
+                items.map((item, idx) => {
+                  const isActive = idx === safeActiveIndex;
+                  const showGroup =
+                    idx === 0 || items[idx - 1].group !== item.group;
+                  return (
+                    <React.Fragment key={item.id}>
+                      {showGroup && (
+                        <p className="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                          {item.group}
+                        </p>
+                      )}
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={isActive}
+                        onMouseEnter={() => setActiveIndex(idx)}
+                        onClick={() => item.onSelect()}
+                        className={`w-full flex items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left transition-colors cursor-pointer ${
+                          isActive
+                            ? 'bg-emerald-500/12 text-white ring-1 ring-inset ring-emerald-500/25'
+                            : 'text-zinc-300 hover:bg-[#1b212b]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          {item.icon}
+                          <div className="min-w-0">
+                            <p className="text-xs font-medium truncate">
+                              {item.label}
+                            </p>
+                            {item.sublabel && (
+                              <p className="text-[11px] text-zinc-400 truncate">
+                                {item.sublabel}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                        {isActive ? (
+                          <CornerDownLeft className="h-3.5 w-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
+                        ) : (
+                          <ArrowRight className="h-3.5 w-3.5 text-zinc-600 shrink-0" aria-hidden="true" />
+                        )}
+                      </button>
+                    </React.Fragment>
+                  );
+                })
+              )}
+            </div>
+
+            {/* Footer Hints */}
+            <div className="flex items-center justify-between px-4 py-2 border-t border-[#242b35] bg-[#0b0d10]/60 text-[10px] text-zinc-400 font-mono">
+              <div className="flex items-center gap-3">
+                <span>↑↓ navigate</span>
+                <span>↵ select</span>
+              </div>
+              <span>esc close</span>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

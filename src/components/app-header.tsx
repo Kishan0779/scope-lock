@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Lock, LogOut, Sparkles } from 'lucide-react';
 import { useState } from 'react';
+import { CommandPalette } from './command-palette';
 import { useToast } from './toast-provider';
 
 interface AppHeaderProps {
@@ -49,6 +50,7 @@ export function AppHeader({ user }: AppHeaderProps) {
         </Link>
 
         <nav aria-label="Workspace tools and account" className="flex items-center gap-2.5 sm:gap-3">
+          <CommandPalette />
           {user.isDemo && (
             <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 text-xs font-medium text-sky-200">
               <Sparkles className="h-3 w-3" aria-hidden="true" />
