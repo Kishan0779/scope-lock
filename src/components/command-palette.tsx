@@ -84,7 +84,7 @@ export function CommandPalette() {
         group: 'Navigation',
         label: 'Go to Dashboard',
         sublabel: 'Portfolio KPIs & projects overview',
-        icon: <LayoutDashboard className="h-4 w-4 text-emerald-400" aria-hidden="true" />,
+        icon: <LayoutDashboard className="h-4 w-4 text-[#0f766e]" aria-hidden="true" />,
         onSelect: () => {
           setOpen(false);
           router.push('/dashboard');
@@ -95,7 +95,7 @@ export function CommandPalette() {
         group: 'Navigation',
         label: 'Sign out',
         sublabel: 'End current session',
-        icon: <LogOut className="h-4 w-4 text-rose-400" aria-hidden="true" />,
+        icon: <LogOut className="h-4 w-4 text-rose-600" aria-hidden="true" />,
         onSelect: async () => {
           setOpen(false);
           try {
@@ -114,7 +114,7 @@ export function CommandPalette() {
       group: 'Projects',
       label: p.name,
       sublabel: `${p.clientName} • ${formatCents(p.budget.updatedTotalCents, p.currency)}`,
-      icon: <FolderKanban className="h-4 w-4 text-sky-400" aria-hidden="true" />,
+      icon: <FolderKanban className="h-4 w-4 text-[#2563eb]" aria-hidden="true" />,
       onSelect: () => {
         setOpen(false);
         router.push(`/projects/${p.id}`);
@@ -126,7 +126,7 @@ export function CommandPalette() {
       group: 'Billing Summaries',
       label: `Billing Summary: ${p.name}`,
       sublabel: 'Print-ready PDF & CSV export',
-      icon: <FileDown className="h-4 w-4 text-amber-400" aria-hidden="true" />,
+      icon: <FileDown className="h-4 w-4 text-amber-600" aria-hidden="true" />,
       onSelect: () => {
         setOpen(false);
         router.push(`/projects/${p.id}/summary`);
@@ -168,19 +168,19 @@ export function CommandPalette() {
       <button
         type="button"
         onClick={() => { setQuery(''); setActiveIndex(0); setOpen(true); }}
-        className="inline-flex items-center gap-2 rounded-lg border border-[#242b35] bg-[#13171e] hover:bg-[#1b212b] hover:border-zinc-600 px-2.5 h-8 text-xs text-zinc-400 hover:text-zinc-200 transition-all cursor-pointer"
+        className="inline-flex items-center gap-2 rounded-lg border border-[#e2e7e4] bg-[#f7f9f8] hover:bg-[#eef2f0] hover:border-[#c8d3cd] px-2.5 h-8 text-xs text-[#4a5d57] hover:text-[#0c1a17] transition-all cursor-pointer"
         aria-label="Open command palette"
       >
         <Search className="h-3.5 w-3.5" aria-hidden="true" />
         <span className="hidden sm:inline">Search...</span>
-        <kbd className="hidden sm:inline-flex items-center rounded border border-[#242b35] bg-[#0b0d10] px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">
+        <kbd className="hidden sm:inline-flex items-center rounded border border-[#e2e7e4] bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#4a5d57]">
           Ctrl K
         </kbd>
       </button>
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] bg-black/70 backdrop-blur-sm px-4"
+          className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] bg-[#0c1a17]/30 backdrop-blur-xs px-4"
           onClick={() => setOpen(false)}
         >
           <div
@@ -188,11 +188,11 @@ export function CommandPalette() {
             aria-modal="true"
             aria-label="Command palette"
             onClick={(e) => e.stopPropagation()}
-            className="surface-card w-full max-w-lg rounded-2xl border border-[#242b35] shadow-[0_24px_80px_rgba(0,0,0,0.65)] overflow-hidden"
+            className="surface-card w-full max-w-lg rounded-2xl border border-[#e2e7e4] shadow-[0_20px_60px_rgba(12,26,23,0.16)] overflow-hidden"
           >
             {/* Search Input */}
-            <div className="flex items-center gap-3 px-4 border-b border-[#242b35]">
-              <Search className="h-4 w-4 text-zinc-400 shrink-0" aria-hidden="true" />
+            <div className="flex items-center gap-3 px-4 border-b border-[#e2e7e4]">
+              <Search className="h-4 w-4 text-[#4a5d57] shrink-0" aria-hidden="true" />
               <input
                 ref={inputRef}
                 type="text"
@@ -204,9 +204,9 @@ export function CommandPalette() {
                 onKeyDown={handleInputKeyDown}
                 placeholder="Jump to a project, billing summary, or action..."
                 aria-label="Search commands and projects"
-                className="flex-1 h-12 bg-transparent text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none"
+                className="flex-1 h-12 bg-transparent text-sm text-[#0c1a17] placeholder:text-[#647871] focus:outline-none"
               />
-              <kbd className="rounded border border-[#242b35] bg-[#0b0d10] px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">
+              <kbd className="rounded border border-[#e2e7e4] bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#4a5d57]">
                 ESC
               </kbd>
             </div>
@@ -214,7 +214,7 @@ export function CommandPalette() {
             {/* Results */}
             <div className="max-h-72 overflow-y-auto p-2" role="listbox">
               {items.length === 0 ? (
-                <p className="py-8 text-center text-xs text-zinc-400">
+                <p className="py-8 text-center text-xs text-[#4a5d57]">
                   No matching projects or commands for &ldquo;{query}&rdquo;.
                 </p>
               ) : (
@@ -225,7 +225,7 @@ export function CommandPalette() {
                   return (
                     <React.Fragment key={item.id}>
                       {showGroup && (
-                        <p className="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                        <p className="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#647871]">
                           {item.group}
                         </p>
                       )}
@@ -237,8 +237,8 @@ export function CommandPalette() {
                         onClick={() => item.onSelect()}
                         className={`w-full flex items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left transition-colors cursor-pointer ${
                           isActive
-                            ? 'bg-emerald-500/12 text-white ring-1 ring-inset ring-emerald-500/25'
-                            : 'text-zinc-300 hover:bg-[#1b212b]'
+                            ? 'bg-teal-50 text-[#0c1a17] ring-1 ring-inset ring-teal-200'
+                            : 'text-[#0c1a17] hover:bg-[#f7f9f8]'
                         }`}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
@@ -248,16 +248,16 @@ export function CommandPalette() {
                               {item.label}
                             </p>
                             {item.sublabel && (
-                              <p className="text-[11px] text-zinc-400 truncate">
+                              <p className="text-[11px] text-[#4a5d57] truncate">
                                 {item.sublabel}
                               </p>
                             )}
                           </div>
                         </div>
                         {isActive ? (
-                          <CornerDownLeft className="h-3.5 w-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
+                          <CornerDownLeft className="h-3.5 w-3.5 text-[#0f766e] shrink-0" aria-hidden="true" />
                         ) : (
-                          <ArrowRight className="h-3.5 w-3.5 text-zinc-600 shrink-0" aria-hidden="true" />
+                          <ArrowRight className="h-3.5 w-3.5 text-[#9fb0a8] shrink-0" aria-hidden="true" />
                         )}
                       </button>
                     </React.Fragment>
@@ -267,7 +267,7 @@ export function CommandPalette() {
             </div>
 
             {/* Footer Hints */}
-            <div className="flex items-center justify-between px-4 py-2 border-t border-[#242b35] bg-[#0b0d10]/60 text-[10px] text-zinc-400 font-mono">
+            <div className="flex items-center justify-between px-4 py-2 border-t border-[#e2e7e4] bg-[#f7f9f8] text-[10px] text-[#4a5d57] font-mono">
               <div className="flex items-center gap-3">
                 <span>↑↓ navigate</span>
                 <span>↵ select</span>

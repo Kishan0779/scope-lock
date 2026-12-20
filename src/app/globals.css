@@ -2,8 +2,6 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -31,26 +29,25 @@
   --radius-xl: calc(var(--radius) * 1.4);
 }
 
-:root,
-.dark {
-  --background: #0b0d10;
-  --foreground: #f4f4f5;
-  --card: #13171e;
-  --card-foreground: #f4f4f5;
-  --popover: #13171e;
-  --popover-foreground: #f4f4f5;
-  --primary: #10b981;
-  --primary-foreground: #042f2e;
-  --secondary: #1b212b;
-  --secondary-foreground: #e4e4e7;
-  --muted: #1b212b;
-  --muted-foreground: #a1a1aa;
-  --accent: #1b212b;
-  --accent-foreground: #f4f4f5;
-  --destructive: #f43f5e;
-  --border: #242b35;
-  --input: #242b35;
-  --ring: #10b981;
+:root {
+  --background: #ffffff;
+  --foreground: #0c1a17;
+  --card: #ffffff;
+  --card-foreground: #0c1a17;
+  --popover: #ffffff;
+  --popover-foreground: #0c1a17;
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f3;
+  --secondary-foreground: #0c1a17;
+  --muted: #f7f9f8;
+  --muted-foreground: #4a5d57;
+  --accent: #f0fdfa;
+  --accent-foreground: #0f766e;
+  --destructive: #e11d48;
+  --border: #e2e7e4;
+  --input: #d5ddd9;
+  --ring: #0f766e;
   --radius: 0.625rem;
 }
 
@@ -61,44 +58,50 @@
   body {
     @apply bg-background text-foreground;
   }
+  ::selection {
+    background-color: rgba(15, 118, 110, 0.16);
+    color: #0c1a17;
+  }
   :focus-visible {
-    outline: 2px solid rgb(52 211 153 / 0.8);
+    outline: 2px solid rgba(15, 118, 110, 0.6);
     outline-offset: 2px;
   }
 }
 
-/* Subtle premium ambient grid & glow utilities */
+/* Calm Fintech ambient grid & subtle teal wash */
 .bg-ambient-grid {
+  background-color: #fafcfb;
   background-image:
-    radial-gradient(ellipse 65% 45% at 50% -10%, rgba(16, 185, 129, 0.14), transparent 70%),
-    radial-gradient(ellipse 40% 35% at 90% 10%, rgba(14, 165, 233, 0.08), transparent 70%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    radial-gradient(ellipse 65% 45% at 50% -10%, rgba(15, 118, 110, 0.08), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 92% 12%, rgba(37, 99, 235, 0.05), transparent 70%),
+    linear-gradient(to right, rgba(12, 26, 23, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12, 26, 23, 0.03) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
 }
 
 .surface-card {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0) 100%), #13171e;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  background-color: #ffffff;
+  box-shadow:
+    0 1px 2px rgba(12, 26, 23, 0.04),
+    0 4px 14px rgba(12, 26, 23, 0.03);
 }
 
-/* Refined dark scrollbar */
+/* Refined light scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0d10;
+  background: #f7f9f8;
 }
 ::-webkit-scrollbar-thumb {
-  background: #242b35;
+  background: #cbd5d0;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #9fb0a8;
 }
 
-/* Respect user reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -116,7 +119,7 @@
   }
   body {
     background: #ffffff !important;
-    color: #111827 !important;
+    color: #0c1a17 !important;
   }
   .surface-card {
     background: #ffffff !important;

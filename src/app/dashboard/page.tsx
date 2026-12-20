@@ -10,7 +10,7 @@ export default async function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0b0d10]">
+    <div className="min-h-screen flex flex-col bg-[#fafcfb]">
       <AppHeader user={user} />
       <DashboardClient userName={user.name} />
     </div>

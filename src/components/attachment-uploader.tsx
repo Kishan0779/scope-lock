@@ -172,14 +172,14 @@ export function AttachmentUploader({
   }
 
   return (
-    <div className="space-y-2.5 pt-3 border-t border-[#242b35]/80">
+    <div className="space-y-2.5 pt-3 border-t border-[#e2e7e4]">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400">
+        <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4a5d57]">
           <Paperclip className="h-3.5 w-3.5" />
           <span>
             Proof Attachments ({attachments.length}/{MAX_ATTACHMENTS_PER_REQUEST})
           </span>
-          <span className="text-[11px] text-zinc-500 hidden sm:inline">
+          <span className="text-[11px] text-[#647871] hidden sm:inline">
             &bull; PNG, JPEG, WEBP, PDF &bull; max 5 MB
           </span>
         </div>
@@ -205,7 +205,7 @@ export function AttachmentUploader({
               }
               inputRef.current?.click();
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#242b35] bg-[#0b0d10] hover:bg-[#1b212b] px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition-colors disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#d5ddd9] bg-[#f7f9f8] hover:bg-[#eef2f0] hover:border-[#0f766e]/40 px-2.5 py-1 text-[11px] font-medium text-[#0c1a17] transition-colors disabled:opacity-50 cursor-pointer"
           >
             {uploading ? (
               <Loader2 className="h-3 w-3 animate-spin" />
@@ -224,12 +224,12 @@ export function AttachmentUploader({
             return (
               <div
                 key={att.id}
-                className="inline-flex items-center gap-2 rounded-lg border border-[#242b35] bg-[#0b0d10] px-2.5 py-1.5 text-xs max-w-full"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#e2e7e4] bg-[#f7f9f8] hover:border-[#0f766e]/35 px-2.5 py-1.5 transition-colors text-xs max-w-full"
               >
                 {isPdf ? (
-                  <FileText className="h-3.5 w-3.5 text-rose-400 shrink-0" />
+                  <FileText className="h-3.5 w-3.5 text-rose-600 shrink-0" />
                 ) : (
-                  <ImageIcon className="h-3.5 w-3.5 text-sky-400 shrink-0" />
+                  <ImageIcon className="h-3.5 w-3.5 text-[#2563eb] shrink-0" />
                 )}
                 {att.downloadUrl ? (
                   <button
@@ -243,28 +243,28 @@ export function AttachmentUploader({
                         downloadUrl: att.downloadUrl!,
                       })
                     }
-                    className="text-zinc-200 hover:text-emerald-300 truncate max-w-[180px] inline-flex items-center gap-1 transition-colors cursor-pointer"
+                    className="text-[#0c1a17] hover:text-[#0f766e] truncate max-w-[180px] inline-flex items-center gap-1 transition-colors cursor-pointer"
                     title={`Preview ${att.fileName} (15-min signed link)`}
                   >
                     <span className="truncate">{att.fileName}</span>
-                    <ExternalLink className="h-3 w-3 shrink-0 text-zinc-500" aria-hidden="true" />
+                    <ExternalLink className="h-3 w-3 shrink-0 text-[#647871]" aria-hidden="true" />
                   </button>
                 ) : (
                   <span
-                    className="text-zinc-400 truncate max-w-[180px]"
+                    className="text-[#4a5d57] truncate max-w-[180px]"
                     title="Tigris storage not configured yet"
                   >
                     {att.fileName}
                   </span>
                 )}
-                <span className="text-[10px] font-mono text-zinc-500 shrink-0">
+                <span className="text-[10px] font-mono text-[#647871] shrink-0">
                   {formatBytes(att.sizeBytes)}
                 </span>
                 <button
                   type="button"
                   onClick={() => handleDelete(att.id)}
                   disabled={deletingId === att.id}
-                  className="text-zinc-500 hover:text-rose-400 transition-colors disabled:opacity-50"
+                  className="text-[#647871] hover:text-rose-600 transition-colors disabled:opacity-50"
                   aria-label={`Remove ${att.fileName}`}
                 >
                   {deletingId === att.id ? (

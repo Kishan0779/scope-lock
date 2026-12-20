@@ -28,22 +28,22 @@ export function VerdictBanner({
   const styles =
     tone === 'pending'
       ? {
-          wrap: 'border-amber-500/30 bg-amber-500/[0.07]',
-          iconWrap: 'bg-amber-500/15 border-amber-500/30 text-amber-300',
-          btn: 'bg-amber-400 hover:bg-amber-300 text-zinc-950',
+          wrap: 'border-amber-200 bg-amber-50/80',
+          iconWrap: 'bg-amber-100 border-amber-200 text-amber-700',
+          btn: 'bg-amber-600 hover:bg-amber-700 text-white shadow-xs',
           icon: <AlertCircle className="h-4 w-4" aria-hidden="true" />,
         }
       : tone === 'draft'
         ? {
-            wrap: 'border-sky-500/30 bg-sky-500/[0.07]',
-            iconWrap: 'bg-sky-500/15 border-sky-500/30 text-sky-300',
-            btn: 'bg-sky-400 hover:bg-sky-300 text-zinc-950',
+            wrap: 'border-blue-200 bg-blue-50/80',
+            iconWrap: 'bg-blue-100 border-blue-200 text-[#2563eb]',
+            btn: 'bg-[#2563eb] hover:bg-blue-700 text-white shadow-xs',
             icon: <FileEdit className="h-4 w-4" aria-hidden="true" />,
           }
         : {
-            wrap: 'border-emerald-500/25 bg-emerald-500/[0.06]',
-            iconWrap: 'bg-emerald-500/15 border-emerald-500/25 text-emerald-300',
-            btn: 'bg-emerald-500 hover:bg-emerald-400 text-[#042f2e]',
+            wrap: 'border-teal-200 bg-teal-50/75',
+            iconWrap: 'bg-teal-100 border-teal-200 text-[#0f766e]',
+            btn: 'bg-[#0f766e] hover:bg-[#115e59] text-white shadow-xs',
             icon: <CheckCircle2 className="h-4 w-4" aria-hidden="true" />,
           };
 
@@ -60,8 +60,8 @@ export function VerdictBanner({
           {styles.icon}
         </div>
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-white">{title}</p>
-          <p className="text-xs text-zinc-300/90 mt-0.5">{description}</p>
+          <p className="text-sm font-semibold text-[#0c1a17]">{title}</p>
+          <p className="text-xs text-[#4a5d57] mt-0.5">{description}</p>
         </div>
       </div>
 

@@ -38,36 +38,34 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   return (
     <ToastContext.Provider value={{ toast }}>
       {children}
-      <div
-        className="no-print fixed bottom-4 right-4 z-50 flex flex-col gap-2 w-full max-w-sm pointer-events-none px-4 sm:px-0"
-      >
+      <div className="no-print fixed bottom-4 right-4 z-50 flex flex-col gap-2 w-full max-w-sm pointer-events-none px-4 sm:px-0">
         {items.map((item) => (
           <div
             key={item.id}
             role={item.variant === 'error' ? 'alert' : 'status'}
             aria-live={item.variant === 'error' ? 'assertive' : 'polite'}
             aria-atomic="true"
-            className={`pointer-events-auto flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-sm shadow-2xl backdrop-blur-md transition-all ${
+            className={`pointer-events-auto flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-sm shadow-lg backdrop-blur-md transition-all ${
               item.variant === 'success'
-                ? 'bg-[#13171e]/95 border-emerald-500/40 text-emerald-100'
+                ? 'bg-white/95 border-emerald-200 text-[#0c1a17]'
                 : item.variant === 'error'
-                  ? 'bg-[#13171e]/95 border-rose-500/40 text-rose-100'
-                  : 'bg-[#13171e]/95 border-sky-500/40 text-sky-100'
+                  ? 'bg-white/95 border-rose-200 text-rose-950'
+                  : 'bg-white/95 border-blue-200 text-[#0c1a17]'
             }`}
           >
             {item.variant === 'success' ? (
               <CheckCircle2
-                className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5"
+                className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5"
                 aria-hidden="true"
               />
             ) : item.variant === 'error' ? (
               <AlertCircle
-                className="h-4 w-4 text-rose-400 shrink-0 mt-0.5"
+                className="h-4 w-4 text-rose-600 shrink-0 mt-0.5"
                 aria-hidden="true"
               />
             ) : (
               <Info
-                className="h-4 w-4 text-sky-400 shrink-0 mt-0.5"
+                className="h-4 w-4 text-[#2563eb] shrink-0 mt-0.5"
                 aria-hidden="true"
               />
             )}
@@ -75,7 +73,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => dismiss(item.id)}
-              className="text-zinc-400 hover:text-white transition-colors rounded p-0.5 cursor-pointer"
+              className="text-[#647871] hover:text-[#0c1a17] hover:bg-[#f1f5f3] transition-colors rounded p-0.5 cursor-pointer"
               aria-label="Dismiss notification"
             >
               <X className="h-4 w-4" aria-hidden="true" />

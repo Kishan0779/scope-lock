@@ -34,14 +34,14 @@ export function AppHeader({ user }: AppHeaderProps) {
   }
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-[#242b35]/90 bg-[#0b0d10]/85 backdrop-blur-md">
+    <header className="no-print sticky top-0 z-40 border-b border-[#e2e7e4] bg-white/90 backdrop-blur-md">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
         <Link
           href="/dashboard"
-          className="flex items-center gap-2.5 text-zinc-100 hover:text-white transition-colors rounded-lg"
+          className="flex items-center gap-2.5 text-[#0c1a17] hover:text-[#0f766e] transition-colors rounded-lg"
           aria-label="ScopeLock Dashboard"
         >
-          <div className="h-7 w-7 rounded-lg bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.2)]">
+          <div className="h-7 w-7 rounded-lg bg-[#0f766e] flex items-center justify-center text-white shadow-sm">
             <Lock className="h-3.5 w-3.5" aria-hidden="true" />
           </div>
           <span className="font-semibold tracking-tight text-sm sm:text-base">
@@ -52,16 +52,16 @@ export function AppHeader({ user }: AppHeaderProps) {
         <nav aria-label="Workspace tools and account" className="flex items-center gap-2.5 sm:gap-3">
           <CommandPalette />
           {user.isDemo && (
-            <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 text-xs font-medium text-sky-200">
+            <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-[#2563eb]">
               <Sparkles className="h-3 w-3" aria-hidden="true" />
               Demo Mode
             </span>
           )}
           <div className="hidden md:flex flex-col items-end leading-tight">
-            <span className="text-xs font-medium text-zinc-100">
+            <span className="text-xs font-semibold text-[#0c1a17]">
               {user.name}
             </span>
-            <span className="text-[11px] text-zinc-400">
+            <span className="text-[11px] text-[#4a5d57]">
               {user.businessName || user.email}
             </span>
           </div>
@@ -69,9 +69,9 @@ export function AppHeader({ user }: AppHeaderProps) {
             type="button"
             onClick={handleLogout}
             disabled={loggingOut}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#242b35] bg-[#13171e] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-[#1b212b] hover:text-white hover:border-zinc-600 transition-all disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#e2e7e4] bg-[#f7f9f8] hover:bg-[#eef2f0] hover:border-[#c8d3cd] px-3 py-1.5 text-xs font-medium text-[#0c1a17] transition-all disabled:opacity-50 cursor-pointer"
           >
-            <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+            <LogOut className="h-3.5 w-3.5 text-[#4a5d57]" aria-hidden="true" />
             <span>Sign out</span>
           </button>
         </nav>

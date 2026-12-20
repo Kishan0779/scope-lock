@@ -83,13 +83,13 @@ export function AuthCard() {
   return (
     <section
       aria-label="Sign in or try live demo"
-      className="surface-card w-full max-w-md rounded-2xl border border-[#242b35] p-6 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.5)]"
+      className="surface-card w-full max-w-md rounded-2xl border border-[#e2e7e4] p-6 sm:p-7 shadow-[0_12px_40px_rgba(12,26,23,0.08)]"
     >
       <button
         type="button"
         onClick={handleDemoLogin}
         disabled={demoLoading || loading}
-        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#042f2e] font-semibold text-sm h-11 px-4 transition-all shadow-[0_0_24px_rgba(16,185,129,0.22)] hover:shadow-[0_0_28px_rgba(16,185,129,0.35)] disabled:opacity-60 cursor-pointer"
+        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0f766e] hover:bg-[#115e59] text-white font-semibold text-sm h-11 px-4 transition-all shadow-sm hover:shadow-md disabled:opacity-60 cursor-pointer"
       >
         {demoLoading ? (
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -99,22 +99,22 @@ export function AuthCard() {
         <span>Try Live Demo (1-Click)</span>
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </button>
-      <p className="mt-2.5 text-center text-[11px] text-zinc-400">
+      <p className="mt-2.5 text-center text-[11px] text-[#4a5d57]">
         No signup needed &bull; Instant pre-seeded workspace
       </p>
 
       <div className="my-5 flex items-center gap-3" aria-hidden="true">
-        <div className="h-px flex-1 bg-[#242b35]" />
-        <span className="text-[11px] uppercase tracking-wider text-zinc-400 font-medium">
+        <div className="h-px flex-1 bg-[#e2e7e4]" />
+        <span className="text-[11px] uppercase tracking-wider text-[#4a5d57] font-medium">
           or use email
         </span>
-        <div className="h-px flex-1 bg-[#242b35]" />
+        <div className="h-px flex-1 bg-[#e2e7e4]" />
       </div>
 
       <div
         role="tablist"
         aria-label="Authentication mode"
-        className="grid grid-cols-2 rounded-lg bg-[#0b0d10] p-1 border border-[#242b35] mb-5"
+        className="grid grid-cols-2 rounded-lg bg-[#f1f5f3] p-1 border border-[#e2e7e4] mb-5"
       >
         <button
           type="button"
@@ -126,8 +126,8 @@ export function AuthCard() {
           }}
           className={`rounded-md py-1.5 text-xs font-medium transition-colors cursor-pointer ${
             mode === 'login'
-              ? 'bg-[#1b212b] text-white shadow-sm'
-              : 'text-zinc-400 hover:text-zinc-200'
+              ? 'bg-white text-[#0c1a17] shadow-xs'
+              : 'text-[#4a5d57] hover:text-[#0c1a17]'
           }`}
         >
           Sign In
@@ -142,8 +142,8 @@ export function AuthCard() {
           }}
           className={`rounded-md py-1.5 text-xs font-medium transition-colors cursor-pointer ${
             mode === 'register'
-              ? 'bg-[#1b212b] text-white shadow-sm'
-              : 'text-zinc-400 hover:text-zinc-200'
+              ? 'bg-white text-[#0c1a17] shadow-xs'
+              : 'text-[#4a5d57] hover:text-[#0c1a17]'
           }`}
         >
           Create Account
@@ -156,7 +156,7 @@ export function AuthCard() {
             <div>
               <label
                 htmlFor="auth-name"
-                className="block text-xs font-medium text-zinc-200 mb-1.5"
+                className="block text-xs font-medium text-[#0c1a17] mb-1.5"
               >
                 Full Name
               </label>
@@ -168,16 +168,16 @@ export function AuthCard() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Jordan Taylor"
-                className="w-full h-10 rounded-lg border border-[#242b35] bg-[#0b0d10] px-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-colors"
+                className="w-full h-10 rounded-lg border border-[#d5ddd9] bg-[#f7f9f8] hover:border-[#b5c2bc] px-3 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:bg-white focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-[#0f766e]/20 transition-colors"
               />
             </div>
             <div>
               <label
                 htmlFor="auth-business"
-                className="block text-xs font-medium text-zinc-200 mb-1.5"
+                className="block text-xs font-medium text-[#0c1a17] mb-1.5"
               >
                 Studio / Agency Name{' '}
-                <span className="text-zinc-400 font-normal">(optional)</span>
+                <span className="text-[#4a5d57] font-normal">(optional)</span>
               </label>
               <input
                 id="auth-business"
@@ -186,7 +186,7 @@ export function AuthCard() {
                 value={businessName}
                 onChange={(e) => setBusinessName(e.target.value)}
                 placeholder="Northstar Digital"
-                className="w-full h-10 rounded-lg border border-[#242b35] bg-[#0b0d10] px-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-colors"
+                className="w-full h-10 rounded-lg border border-[#d5ddd9] bg-[#f7f9f8] hover:border-[#b5c2bc] px-3 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:bg-white focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-[#0f766e]/20 transition-colors"
               />
             </div>
           </>
@@ -195,7 +195,7 @@ export function AuthCard() {
         <div>
           <label
             htmlFor="auth-email"
-            className="block text-xs font-medium text-zinc-200 mb-1.5"
+            className="block text-xs font-medium text-[#0c1a17] mb-1.5"
           >
             Email Address
           </label>
@@ -207,14 +207,14 @@ export function AuthCard() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@studio.com"
-            className="w-full h-10 rounded-lg border border-[#242b35] bg-[#0b0d10] px-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-colors"
+            className="w-full h-10 rounded-lg border border-[#d5ddd9] bg-[#f7f9f8] hover:border-[#b5c2bc] px-3 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:bg-white focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-[#0f766e]/20 transition-colors"
           />
         </div>
 
         <div>
           <label
             htmlFor="auth-password"
-            className="block text-xs font-medium text-zinc-200 mb-1.5"
+            className="block text-xs font-medium text-[#0c1a17] mb-1.5"
           >
             Password
           </label>
@@ -229,14 +229,14 @@ export function AuthCard() {
             placeholder={
               mode === 'register' ? 'At least 8 characters' : '••••••••'
             }
-            className="w-full h-10 rounded-lg border border-[#242b35] bg-[#0b0d10] px-3 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-colors"
+            className="w-full h-10 rounded-lg border border-[#d5ddd9] bg-[#f7f9f8] hover:border-[#b5c2bc] px-3 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:bg-white focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-[#0f766e]/20 transition-colors"
           />
         </div>
 
         {error && (
           <p
             role="alert"
-            className="rounded-lg border border-rose-500/35 bg-rose-500/10 px-3 py-2 text-xs text-rose-200"
+            className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700"
           >
             {error}
           </p>
@@ -245,7 +245,7 @@ export function AuthCard() {
         <button
           type="submit"
           disabled={loading || demoLoading}
-          className="w-full h-10 rounded-lg border border-[#242b35] bg-[#1b212b] hover:bg-[#242c38] hover:border-zinc-600 text-zinc-100 text-sm font-medium transition-all disabled:opacity-60 inline-flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full h-10 rounded-lg border border-[#d5ddd9] bg-white hover:bg-[#f7f9f8] hover:border-[#0f766e]/40 text-[#0c1a17] text-sm font-medium transition-all disabled:opacity-60 inline-flex items-center justify-center gap-2 cursor-pointer"
         >
           {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
           <span>{mode === 'login' ? 'Sign In' : 'Create Free Account'}</span>

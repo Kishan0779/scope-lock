@@ -71,11 +71,11 @@ interface ChangeRequestData {
 }
 
 const STATUS_BADGES: Record<ChangeRequestData['status'], string> = {
-  draft: 'bg-zinc-500/10 text-zinc-300 border-zinc-500/25',
-  pending_approval: 'bg-amber-500/10 text-amber-300 border-amber-500/30',
-  approved: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30',
-  deferred: 'bg-sky-500/10 text-sky-300 border-sky-500/30',
-  rejected: 'bg-rose-500/10 text-rose-300 border-rose-500/30',
+  draft: 'bg-[#f1f5f3] text-[#4a5d57] border-[#d5ddd9]',
+  pending_approval: 'bg-amber-50 text-amber-700 border-amber-200',
+  approved: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  deferred: 'bg-blue-50 text-[#2563eb] border-blue-200',
+  rejected: 'bg-rose-50 text-rose-700 border-rose-200',
 };
 
 const STATUS_LABELS: Record<ChangeRequestData['status'], string> = {
@@ -287,16 +287,16 @@ export function ProjectDetailClient({
   if (loading) {
     return (
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 w-full space-y-6">
-        <div className="h-8 w-48 rounded-lg bg-[#13171e] animate-pulse" />
+        <div className="h-8 w-48 rounded-lg bg-white animate-pulse" />
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
           {[1, 2, 3, 4].map((i) => (
             <div
               key={i}
-              className="h-24 rounded-xl bg-[#13171e] border border-[#242b35] animate-pulse"
+              className="h-24 rounded-xl bg-white border border-[#e2e7e4] animate-pulse"
             />
           ))}
         </div>
-        <div className="h-64 rounded-xl bg-[#13171e] border border-[#242b35] animate-pulse" />
+        <div className="h-64 rounded-xl bg-white border border-[#e2e7e4] animate-pulse" />
       </main>
     );
   }
@@ -304,13 +304,13 @@ export function ProjectDetailClient({
   if (notFoundError || !project || !budget) {
     return (
       <main className="max-w-3xl mx-auto px-4 sm:px-6 py-20 text-center space-y-4">
-        <h1 className="text-xl font-semibold text-white">Project not found</h1>
-        <p className="text-sm text-zinc-400">
+        <h1 className="text-xl font-semibold text-[#0c1a17]">Project not found</h1>
+        <p className="text-sm text-[#4a5d57]">
           This project does not exist or you do not have access to it.
         </p>
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-2 rounded-lg border border-[#242b35] bg-[#13171e] px-4 py-2 text-sm text-zinc-200 hover:bg-[#1b212b]"
+          className="inline-flex items-center gap-2 rounded-lg border border-[#e2e7e4] bg-white px-4 py-2 text-sm text-[#0c1a17] hover:bg-[#eef2f0]"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Dashboard
@@ -341,7 +341,7 @@ export function ProjectDetailClient({
       <div className="space-y-4">
         <Link
           href="/dashboard"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 hover:text-emerald-400 transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4a5d57] hover:text-[#0f766e] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           All Projects
@@ -350,18 +350,18 @@ export function ProjectDetailClient({
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0c1a17]">
                 {project.name}
               </h1>
-              <span className="px-2 py-0.5 rounded-full text-[11px] font-medium border bg-emerald-500/10 text-emerald-300 border-emerald-500/25">
+              <span className="px-2 py-0.5 rounded-full text-[11px] font-medium border bg-teal-50 text-[#0f766e] border-teal-200">
                 {project.status}
               </span>
             </div>
-            <p className="text-sm text-zinc-400 mt-1">
-              Client: <span className="text-zinc-200">{project.clientName}</span>
+            <p className="text-sm text-[#4a5d57] mt-1">
+              Client: <span className="text-[#0c1a17]">{project.clientName}</span>
               {project.clientEmail ? ` • ${project.clientEmail}` : ''} &bull;
               Rate:{' '}
-              <span className="font-mono text-zinc-200">
+              <span className="font-mono text-[#0c1a17]">
                 {formatCents(project.hourlyRateCents, project.currency)}/hr
               </span>
             </p>
@@ -370,7 +370,7 @@ export function ProjectDetailClient({
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href={`/projects/${project.id}/summary`}
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-[#242b35] bg-[#13171e] hover:bg-[#1b212b] text-xs font-medium text-zinc-200 transition-colors"
+              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-[#e2e7e4] bg-white hover:bg-[#eef2f0] text-xs font-medium text-[#0c1a17] transition-colors"
             >
               <FileDown className="h-3.5 w-3.5" />
               Billing Summary
@@ -378,7 +378,7 @@ export function ProjectDetailClient({
             <button
               type="button"
               onClick={() => setCrModalOpen(true)}
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[#042f2e] text-xs font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-[#0f766e] hover:bg-[#115e59] text-white text-xs font-semibold transition-colors cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" />
               Log Change Request
@@ -433,47 +433,47 @@ export function ProjectDetailClient({
       {/* Live Budget Impact */}
       <section className="space-y-3">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div className="surface-card rounded-xl border border-[#242b35] border-t-zinc-400/50 p-4">
-            <p className="text-xs text-zinc-300">Original Budget</p>
-            <p className="mt-1.5 text-lg sm:text-xl font-bold font-mono text-white tabular-nums">
+          <div className="surface-card rounded-xl border border-[#e2e7e4] border-t-2 border-t-[#9fb0a8] p-4">
+            <p className="text-xs text-[#334640]">Original Budget</p>
+            <p className="mt-1.5 text-lg sm:text-xl font-bold font-mono text-[#0c1a17] tabular-nums">
               {formatCents(budget.originalBudgetCents, project.currency)}
             </p>
           </div>
-          <div className="surface-card rounded-xl border border-[#242b35] border-t-emerald-500/60 p-4">
-            <p className="text-xs text-emerald-300">Approved Extras</p>
-            <p className="mt-1.5 text-lg sm:text-xl font-bold font-mono text-emerald-400 tabular-nums">
+          <div className="surface-card rounded-xl border border-[#e2e7e4] border-t-2 border-t-[#059669] p-4">
+            <p className="text-xs text-emerald-700">Approved Extras</p>
+            <p className="mt-1.5 text-lg sm:text-xl font-bold font-mono text-[#0f766e] tabular-nums">
               +{formatCents(budget.approvedExtrasCents, project.currency)}
             </p>
           </div>
-          <div className="surface-card rounded-xl border border-[#242b35] border-t-amber-400/60 p-4">
-            <p className="text-xs text-amber-300">Pending Exposure</p>
-            <p className="mt-1.5 text-lg sm:text-xl font-bold font-mono text-amber-300 tabular-nums">
+          <div className="surface-card rounded-xl border border-[#e2e7e4] border-t-2 border-t-[#d97706] p-4">
+            <p className="text-xs text-amber-700">Pending Exposure</p>
+            <p className="mt-1.5 text-lg sm:text-xl font-bold font-mono text-amber-700 tabular-nums">
               {formatCents(budget.pendingExposureCents, project.currency)}
             </p>
           </div>
-          <div className="surface-card rounded-xl border border-[#242b35] border-t-sky-400/60 p-4">
-            <p className="text-xs text-sky-300">Updated Project Total</p>
-            <p className="mt-1.5 text-lg sm:text-xl font-bold font-mono text-white tabular-nums">
+          <div className="surface-card rounded-xl border border-[#e2e7e4] border-t-2 border-t-[#2563eb] p-4">
+            <p className="text-xs text-[#2563eb]">Updated Project Total</p>
+            <p className="mt-1.5 text-lg sm:text-xl font-bold font-mono text-[#0c1a17] tabular-nums">
               {formatCents(budget.updatedTotalCents, project.currency)}
             </p>
           </div>
         </div>
-        <div className="h-2 w-full rounded-full bg-[#13171e] border border-[#242b35] overflow-hidden flex">
-          <div className="h-full bg-zinc-400/80 transition-all duration-300" style={{ width: `${originalPct}%` }} />
-          <div className="h-full bg-emerald-500 transition-all duration-300" style={{ width: `${approvedPct}%` }} />
-          <div className="h-full bg-amber-400 transition-all duration-300" style={{ width: `${pendingPct}%` }} />
+        <div className="h-2 w-full rounded-full bg-white border border-[#e2e7e4] overflow-hidden flex">
+          <div className="h-full bg-[#9fb0a8] transition-all duration-300" style={{ width: `${originalPct}%` }} />
+          <div className="h-full bg-[#059669] transition-all duration-300" style={{ width: `${approvedPct}%` }} />
+          <div className="h-full bg-amber-500 transition-all duration-300" style={{ width: `${pendingPct}%` }} />
         </div>
       </section>
 
       {/* Tabs */}
-      <div role="tablist" aria-label="Project sections" className="flex items-center gap-1 border-b border-[#242b35]">
+      <div role="tablist" aria-label="Project sections" className="flex items-center gap-1 border-b border-[#e2e7e4]">
         <button
           type="button"
           role="tab" aria-selected={activeTab === 'requests'} onClick={() => setActiveTab('requests')}
           className={`px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors cursor-pointer ${
             activeTab === 'requests'
-              ? 'border-emerald-500 text-emerald-400'
-              : 'border-transparent text-zinc-400 hover:text-zinc-200'
+              ? 'border-[#0f766e] text-[#0f766e]'
+              : 'border-transparent text-[#4a5d57] hover:text-[#0c1a17]'
           }`}
         >
           Change Requests ({changeRequests.length})
@@ -483,8 +483,8 @@ export function ProjectDetailClient({
           role="tab" aria-selected={activeTab === 'scope'} onClick={() => setActiveTab('scope')}
           className={`px-4 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors cursor-pointer ${
             activeTab === 'scope'
-              ? 'border-emerald-500 text-emerald-400'
-              : 'border-transparent text-zinc-400 hover:text-zinc-200'
+              ? 'border-[#0f766e] text-[#0f766e]'
+              : 'border-transparent text-[#4a5d57] hover:text-[#0c1a17]'
           }`}
         >
           Baseline Scope ({scopeItems.length})
@@ -497,7 +497,7 @@ export function ProjectDetailClient({
             <select
               aria-label="Filter by scope classification" value={classFilter}
               onChange={(e) => setClassFilter(e.target.value)}
-              className="h-8 rounded-lg border border-[#242b35] bg-[#13171e] px-2.5 text-xs text-zinc-200 focus:border-emerald-500 focus:outline-none"
+              className="h-8 rounded-lg border border-[#e2e7e4] bg-white px-2.5 text-xs text-[#0c1a17] focus:border-[#0f766e] focus:outline-none"
             >
               <option value="all">All Types</option>
               <option value="out_of_scope">Out of Scope</option>
@@ -506,7 +506,7 @@ export function ProjectDetailClient({
             <select
               aria-label="Filter by status" value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-8 rounded-lg border border-[#242b35] bg-[#13171e] px-2.5 text-xs text-zinc-200 focus:border-emerald-500 focus:outline-none"
+              className="h-8 rounded-lg border border-[#e2e7e4] bg-white px-2.5 text-xs text-[#0c1a17] focus:border-[#0f766e] focus:outline-none"
             >
               <option value="all">All Statuses</option>
               <option value="draft">Draft</option>
@@ -518,11 +518,11 @@ export function ProjectDetailClient({
           </div>
 
           {filteredRequests.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#242b35] bg-[#13171e]/50 p-10 text-center space-y-2">
-              <p className="text-sm font-medium text-zinc-300">
+            <div className="rounded-xl border border-dashed border-[#e2e7e4] bg-[#f7f9f8] p-10 text-center space-y-2">
+              <p className="text-sm font-medium text-[#334640]">
                 No matching change requests
               </p>
-              <p className="text-xs text-zinc-500">
+              <p className="text-xs text-[#647871]">
                 Log incoming client requests to classify scope boundaries and
                 collect formal approval.
               </p>
@@ -535,7 +535,7 @@ export function ProjectDetailClient({
                 return (
                   <article
                     key={cr.id}
-                    className="surface-card rounded-xl border border-[#242b35] hover:border-zinc-700 p-4 sm:p-5 space-y-3.5 transition-colors"
+                    className="surface-card rounded-xl border border-[#e2e7e4] hover:border-[#c8d3cd] p-4 sm:p-5 space-y-3.5 transition-colors"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="space-y-1.5 min-w-0 flex-1">
@@ -543,8 +543,8 @@ export function ProjectDetailClient({
                           <span
                             className={`px-2 py-0.5 rounded-full text-[11px] font-medium border ${
                               cr.classification === 'out_of_scope'
-                                ? 'bg-rose-500/10 text-rose-300 border-rose-500/25'
-                                : 'bg-zinc-500/10 text-zinc-300 border-zinc-500/25'
+                                ? 'bg-rose-50 text-rose-700 border-rose-200'
+                                : 'bg-[#f1f5f3] text-[#4a5d57] border-[#d5ddd9]'
                             }`}
                           >
                             {cr.classification === 'out_of_scope'
@@ -557,21 +557,21 @@ export function ProjectDetailClient({
                             {STATUS_LABELS[cr.status]}
                           </span>
                         </div>
-                        <h3 className="text-base font-semibold text-white">
+                        <h3 className="text-base font-semibold text-[#0c1a17]">
                           {cr.title}
                         </h3>
-                        <p className="text-xs text-zinc-400 leading-relaxed whitespace-pre-line">
+                        <p className="text-xs text-[#4a5d57] leading-relaxed whitespace-pre-line">
                           {cr.description}
                         </p>
                         <ApprovalStepper status={cr.status} />
                       </div>
                       <div className="text-right shrink-0">
-                        <p className="font-mono text-base font-bold text-white tabular-nums">
+                        <p className="font-mono text-base font-bold text-[#0c1a17] tabular-nums">
                           {cr.classification === 'in_scope'
                             ? formatCents(0, project.currency)
                             : `+${formatCents(cr.extraCostCents, project.currency)}`}
                         </p>
-                        <p className="text-[11px] text-zinc-500 inline-flex items-center gap-1 mt-0.5">
+                        <p className="text-[11px] text-[#647871] inline-flex items-center gap-1 mt-0.5">
                           <Clock className="h-3 w-3" />
                           {Number(cr.estimatedHours)}h est.
                         </p>
@@ -579,8 +579,8 @@ export function ProjectDetailClient({
                     </div>
 
                     {cr.clientDecisionNote && (
-                      <div className="rounded-lg border border-[#242b35] bg-[#0b0d10] px-3 py-2 text-xs text-zinc-300">
-                        <span className="font-semibold text-zinc-400 mr-1">
+                      <div className="rounded-lg border border-[#e2e7e4] bg-[#f7f9f8] px-3 py-2 text-xs text-[#334640]">
+                        <span className="font-semibold text-[#4a5d57] mr-1">
                           Client note:
                         </span>
                         {cr.clientDecisionNote}
@@ -596,14 +596,14 @@ export function ProjectDetailClient({
                             disabled={sharingId === cr.id}
                             className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border text-xs font-medium transition-all duration-200 disabled:opacity-50 cursor-pointer ${
                               copiedCrId === cr.id
-                                ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200 shadow-[0_0_14px_rgba(16,185,129,0.22)]'
-                                : 'bg-sky-500/15 hover:bg-sky-500/25 border-sky-500/30 text-sky-300'
+                                ? 'bg-emerald-50 border-emerald-400 text-emerald-800 shadow-xs'
+                                : 'bg-blue-50 hover:bg-blue-100 border-blue-200 text-[#2563eb]'
                             }`}
                           >
                             {sharingId === cr.id ? (
                               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                             ) : copiedCrId === cr.id ? (
-                              <Check className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
+                              <Check className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
                             ) : (
                               <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
                             )}
@@ -624,12 +624,12 @@ export function ProjectDetailClient({
                             }
                             className={`inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border text-xs font-medium transition-all duration-200 cursor-pointer ${
                               copiedCrId === cr.id
-                                ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200 shadow-[0_0_14px_rgba(16,185,129,0.22)]'
-                                : 'border-[#242b35] bg-[#0b0d10] hover:bg-[#1b212b] text-zinc-300'
+                                ? 'bg-emerald-50 border-emerald-400 text-emerald-800 shadow-xs'
+                                : 'border-[#e2e7e4] bg-[#f7f9f8] hover:bg-[#eef2f0] text-[#334640]'
                             }`}
                           >
                             {copiedCrId === cr.id ? (
-                              <Check className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
+                              <Check className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
                             ) : (
                               <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                             )}
@@ -639,7 +639,7 @@ export function ProjectDetailClient({
                         <button
                           type="button"
                           onClick={() => setHistoryCr(cr)}
-                          className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-[#242b35] bg-[#0b0d10] hover:bg-[#1b212b] text-zinc-300 text-xs font-medium transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-[#e2e7e4] bg-[#f7f9f8] hover:bg-[#eef2f0] text-[#334640] text-xs font-medium transition-colors cursor-pointer"
                         >
                           <History className="h-3.5 w-3.5" />
                           Audit Trail ({cr.auditLogs.length})
@@ -649,7 +649,7 @@ export function ProjectDetailClient({
                         type="button"
                         onClick={() => handleDeleteCr(cr.id)}
                         disabled={deletingCrId === cr.id}
-                        className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg text-xs text-zinc-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors disabled:opacity-50 cursor-pointer"
+                        className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg text-xs text-[#647871] hover:text-rose-700 hover:bg-rose-50 transition-colors disabled:opacity-50 cursor-pointer"
                         aria-label="Delete change request"
                       >
                         {deletingCrId === cr.id ? (
@@ -676,7 +676,7 @@ export function ProjectDetailClient({
         <section className="space-y-5">
           <form
             onSubmit={handleAddScopeItem}
-            className="rounded-xl border border-[#242b35] bg-[#13171e] p-4 flex flex-col sm:flex-row gap-3"
+            className="rounded-xl border border-[#e2e7e4] bg-white p-4 flex flex-col sm:flex-row gap-3"
           >
             <input
               type="text"
@@ -684,19 +684,19 @@ export function ProjectDetailClient({
               value={newScopeTitle}
               onChange={(e) => setNewScopeTitle(e.target.value)}
               placeholder="Deliverable title (e.g., Stripe checkout integration)"
-              className="flex-1 h-10 rounded-lg border border-[#242b35] bg-[#0b0d10] px-3 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-emerald-500 focus:outline-none"
+              className="flex-1 h-10 rounded-lg border border-[#e2e7e4] bg-[#f7f9f8] px-3 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:border-[#0f766e] focus:outline-none"
             />
             <input
               type="text"
               value={newScopeDesc}
               onChange={(e) => setNewScopeDesc(e.target.value)}
               placeholder="Optional note"
-              className="sm:w-56 h-10 rounded-lg border border-[#242b35] bg-[#0b0d10] px-3 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-emerald-500 focus:outline-none"
+              className="sm:w-56 h-10 rounded-lg border border-[#e2e7e4] bg-[#f7f9f8] px-3 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:border-[#0f766e] focus:outline-none"
             />
             <button
               type="submit"
               disabled={addingScope}
-              className="h-10 px-4 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[#042f2e] text-xs font-semibold inline-flex items-center justify-center gap-1.5 disabled:opacity-60 cursor-pointer shrink-0"
+              className="h-10 px-4 rounded-lg bg-[#0f766e] hover:bg-[#115e59] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 disabled:opacity-60 cursor-pointer shrink-0"
             >
               {addingScope ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -708,13 +708,13 @@ export function ProjectDetailClient({
           </form>
 
           {scopeItems.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#242b35] bg-[#13171e]/50 p-10 text-center">
-              <p className="text-sm text-zinc-400">
+            <div className="rounded-xl border border-dashed border-[#e2e7e4] bg-[#f7f9f8] p-10 text-center">
+              <p className="text-sm text-[#4a5d57]">
                 No baseline deliverables yet. Add originally agreed items above.
               </p>
             </div>
           ) : (
-            <div className="rounded-xl border border-[#242b35] bg-[#13171e] divide-y divide-[#242b35]">
+            <div className="rounded-xl border border-[#e2e7e4] bg-white divide-y divide-[#e2e7e4]">
               {scopeItems.map((item) => (
                 <div
                   key={item.id}
@@ -726,22 +726,22 @@ export function ProjectDetailClient({
                     className="flex items-start gap-3 text-left flex-1 cursor-pointer"
                   >
                     {item.isCompleted ? (
-                      <CheckCircle2 className="h-4.5 w-4.5 text-emerald-400 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-4.5 w-4.5 text-[#0f766e] shrink-0 mt-0.5" />
                     ) : (
-                      <Circle className="h-4.5 w-4.5 text-zinc-500 shrink-0 mt-0.5" />
+                      <Circle className="h-4.5 w-4.5 text-[#647871] shrink-0 mt-0.5" />
                     )}
                     <div>
                       <p
                         className={`text-sm font-medium ${
                           item.isCompleted
-                            ? 'text-zinc-500 line-through'
-                            : 'text-zinc-100'
+                            ? 'text-[#647871] line-through'
+                            : 'text-[#0c1a17]'
                         }`}
                       >
                         {item.title}
                       </p>
                       {item.description && (
-                        <p className="text-xs text-zinc-500 mt-0.5">
+                        <p className="text-xs text-[#647871] mt-0.5">
                           {item.description}
                         </p>
                       )}
@@ -750,7 +750,7 @@ export function ProjectDetailClient({
                   <button
                     type="button"
                     onClick={() => handleDeleteScope(item.id)}
-                    className="text-zinc-500 hover:text-rose-400 transition-colors p-1 cursor-pointer"
+                    className="text-[#647871] hover:text-rose-600 transition-colors p-1 cursor-pointer"
                     aria-label={`Remove ${item.title}`}
                   >
                     <Trash2 className="h-3.5 w-3.5" />

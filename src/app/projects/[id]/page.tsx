@@ -16,7 +16,7 @@ export default async function ProjectDetailPage({
   const { id } = await params;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0b0d10]">
+    <div className="min-h-screen flex flex-col bg-[#fafcfb]">
       <AppHeader user={user} />
       <ProjectDetailClient projectId={id} isDemo={user.isDemo} />
     </div>
