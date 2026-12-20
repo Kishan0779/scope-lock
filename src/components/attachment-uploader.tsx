@@ -15,6 +15,7 @@ import {
   MAX_ATTACHMENT_SIZE_BYTES,
   MAX_ATTACHMENTS_PER_REQUEST,
 } from '@/lib/validations';
+import { AttachmentLightbox, type LightboxAttachment } from './attachment-lightbox';
 import { useToast } from './toast-provider';
 
 export interface AttachmentItem {
@@ -50,6 +51,7 @@ export function AttachmentUploader({
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [previewAtt, setPreviewAtt] = useState<LightboxAttachment | null>(null);
 
   const atLimit = attachments.length >= MAX_ATTACHMENTS_PER_REQUEST;
 
@@ -233,7 +235,13 @@ export function AttachmentUploader({
                   <button
                     type="button"
                     onClick={() =>
-                      window.open(att.downloadUrl!, '_blank', 'noopener,noreferrer')
+                      setPreviewAtt({
+                        id: att.id,
+                        fileName: att.fileName,
+                        mimeType: att.mimeType,
+                        sizeBytes: att.sizeBytes,
+                        downloadUrl: att.downloadUrl!,
+                      })
                     }
                     className="text-zinc-200 hover:text-emerald-300 truncate max-w-[180px] inline-flex items-center gap-1 transition-colors cursor-pointer"
                     title={`Preview ${att.fileName} (15-min signed link)`}
@@ -269,6 +277,12 @@ export function AttachmentUploader({
             );
           })}
         </div>
+      )}
+      {previewAtt && (
+        <AttachmentLightbox
+          attachment={previewAtt}
+          onClose={() => setPreviewAtt(null)}
+        />
       )}
     </div>
   );

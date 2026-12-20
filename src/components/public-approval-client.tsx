@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { formatCents } from '@/lib/money';
 import { ApprovalStepper } from './approval-stepper';
+import { AttachmentLightbox, type LightboxAttachment } from './attachment-lightbox';
 import { useToast } from './toast-provider';
 
 interface PublicApprovalPayload {
@@ -85,6 +86,7 @@ export function PublicApprovalClient({ token }: { token: string }) {
     null
   );
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [previewAtt, setPreviewAtt] = useState<LightboxAttachment | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -353,7 +355,13 @@ export function PublicApprovalClient({ token }: { token: string }) {
                       type="button"
                       key={att.id}
                       onClick={() =>
-                        window.open(att.downloadUrl!, '_blank', 'noopener,noreferrer')
+                        setPreviewAtt({
+                          id: att.id,
+                          fileName: att.fileName,
+                          mimeType: att.mimeType,
+                          sizeBytes: att.sizeBytes,
+                          downloadUrl: att.downloadUrl!,
+                        })
                       }
                       className="w-full text-left flex items-center justify-between gap-2.5 rounded-xl border border-[#242b35] bg-[#0b0d10] hover:border-sky-500/40 px-3.5 py-2.5 text-xs transition-colors cursor-pointer"
                     >
@@ -539,6 +547,12 @@ export function PublicApprovalClient({ token }: { token: string }) {
           </section>
         )}
       </main>
+      {previewAtt && (
+        <AttachmentLightbox
+          attachment={previewAtt}
+          onClose={() => setPreviewAtt(null)}
+        />
+      )}
     </div>
   );
 }
