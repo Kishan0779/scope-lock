@@ -167,7 +167,7 @@ export function AuthCard() {
                 autoComplete="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Jordan Taylor"
+                placeholder="Enter your full name"
                 className="w-full h-10 rounded-lg border border-[#d5ddd9] bg-[#f7f9f8] hover:border-[#b5c2bc] px-3 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:bg-white focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-[#0f766e]/20 transition-colors"
               />
             </div>
@@ -185,7 +185,7 @@ export function AuthCard() {
                 autoComplete="organization"
                 value={businessName}
                 onChange={(e) => setBusinessName(e.target.value)}
-                placeholder="Northstar Digital"
+                placeholder="Enter studio or agency name"
                 className="w-full h-10 rounded-lg border border-[#d5ddd9] bg-[#f7f9f8] hover:border-[#b5c2bc] px-3 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:bg-white focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-[#0f766e]/20 transition-colors"
               />
             </div>
@@ -206,7 +206,7 @@ export function AuthCard() {
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@studio.com"
+            placeholder="Enter your email address"
             className="w-full h-10 rounded-lg border border-[#d5ddd9] bg-[#f7f9f8] hover:border-[#b5c2bc] px-3 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:bg-white focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-[#0f766e]/20 transition-colors"
           />
         </div>
@@ -227,7 +227,7 @@ export function AuthCard() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder={
-              mode === 'register' ? 'At least 8 characters' : '••••••••'
+              mode === 'register' ? 'Create a password (min. 8 characters)' : 'Enter your password'
             }
             className="w-full h-10 rounded-lg border border-[#d5ddd9] bg-[#f7f9f8] hover:border-[#b5c2bc] px-3 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:bg-white focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-[#0f766e]/20 transition-colors"
           />

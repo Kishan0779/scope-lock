@@ -105,7 +105,7 @@ export function PublicApprovalClient({ token }: { token: string }) {
         }
         if (!cancelled) {
           setData(json);
-          setClientName(json.project?.clientName || '');
+          setClientName('');
         }
       } catch {
         if (!cancelled) {
@@ -416,7 +416,7 @@ export function PublicApprovalClient({ token }: { token: string }) {
                   required
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
-                  placeholder="Alex Morgan"
+                  placeholder="Enter your full name"
                   className="w-full h-10 rounded-lg border border-[#e2e7e4] bg-[#f7f9f8] px-3 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:border-[#0f766e] focus:outline-none"
                 />
               </div>
@@ -429,7 +429,7 @@ export function PublicApprovalClient({ token }: { token: string }) {
                   rows={2}
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  placeholder="Any clarifying comment or timeline preference..."
+                  placeholder="Enter an optional note"
                   className="w-full rounded-lg border border-[#e2e7e4] bg-[#f7f9f8] p-3 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:border-[#0f766e] focus:outline-none resize-none"
                 />
               </div>

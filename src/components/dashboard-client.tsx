@@ -74,9 +74,9 @@ export function DashboardClient({ userName }: { userName: string }) {
   const [name, setName] = useState('');
   const [clientName, setClientName] = useState('');
   const [clientEmail, setClientEmail] = useState('');
-  const [currency, setCurrency] = useState<SupportedCurrency>('USD');
-  const [budgetDollars, setBudgetDollars] = useState('5000');
-  const [hourlyRateDollars, setHourlyRateDollars] = useState('120');
+  const [currency, setCurrency] = useState<SupportedCurrency | ''>('');
+  const [budgetDollars, setBudgetDollars] = useState('');
+  const [hourlyRateDollars, setHourlyRateDollars] = useState('');
 
   const fetchProjects = useCallback(async () => {
     try {
@@ -134,6 +134,10 @@ export function DashboardClient({ userName }: { userName: string }) {
   async function handleCreateProject(e: React.FormEvent) {
     e.preventDefault();
     setFormError(null);
+    if (!currency) {
+      setFormError('Please select a currency.');
+      return;
+    }
     setSubmitting(true);
 
     try {
@@ -165,8 +169,9 @@ export function DashboardClient({ userName }: { userName: string }) {
       setName('');
       setClientName('');
       setClientEmail('');
-      setBudgetDollars('5000');
-      setHourlyRateDollars('120');
+      setCurrency('');
+      setBudgetDollars('');
+      setHourlyRateDollars('');
       await fetchProjects();
     } catch {
       setFormError('Network error creating project.');
@@ -553,7 +558,7 @@ export function DashboardClient({ userName }: { userName: string }) {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="E-commerce Checkout Redesign"
+                    placeholder="Enter project name"
                     className="w-full h-10 rounded-xl border border-[#d1dad6] bg-[#f7f9f8] hover:border-[#0f766e]/50 px-3.5 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:bg-white focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-[#0f766e]/15"
                   />
                 </div>
@@ -573,7 +578,7 @@ export function DashboardClient({ userName }: { userName: string }) {
                       required
                       value={clientName}
                       onChange={(e) => setClientName(e.target.value)}
-                      placeholder="Acme Retail Co."
+                      placeholder="Enter client name"
                       className="w-full h-10 rounded-xl border border-[#d1dad6] bg-[#f7f9f8] hover:border-[#0f766e]/50 px-3.5 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:bg-white focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-[#0f766e]/15"
                     />
                   </div>
@@ -590,7 +595,7 @@ export function DashboardClient({ userName }: { userName: string }) {
                       type="email"
                       value={clientEmail}
                       onChange={(e) => setClientEmail(e.target.value)}
-                      placeholder="ops@acmeretail.com"
+                      placeholder="Enter client email"
                       className="w-full h-10 rounded-xl border border-[#d1dad6] bg-[#f7f9f8] hover:border-[#0f766e]/50 px-3.5 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:bg-white focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-[#0f766e]/15"
                     />
                   </div>
@@ -606,7 +611,7 @@ export function DashboardClient({ userName }: { userName: string }) {
                       onValueChange={(v) => setCurrency(v as SupportedCurrency)}
                     >
                       <SelectTrigger className="w-full">
-                        <SelectValue />
+                        <SelectValue placeholder="Select currency" />
                       </SelectTrigger>
                       <SelectContent>
                         {SUPPORTED_CURRENCIES.map((cur) => (
@@ -630,6 +635,7 @@ export function DashboardClient({ userName }: { userName: string }) {
                       required
                       min="0"
                       step="0.01"
+                      placeholder="Enter budget"
                       value={budgetDollars}
                       onChange={(e) => setBudgetDollars(e.target.value)}
                       className="w-full h-10 rounded-xl border border-[#d1dad6] bg-[#f7f9f8] hover:border-[#0f766e]/50 px-3 text-sm font-mono text-[#0c1a17] focus:bg-white focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-[#0f766e]/15"
@@ -649,6 +655,7 @@ export function DashboardClient({ userName }: { userName: string }) {
                       required
                       min="0"
                       step="0.01"
+                      placeholder="Enter rate"
                       value={hourlyRateDollars}
                       onChange={(e) => setHourlyRateDollars(e.target.value)}
                       className="w-full h-10 rounded-xl border border-[#d1dad6] bg-[#f7f9f8] hover:border-[#0f766e]/50 px-3 text-sm font-mono text-[#0c1a17] focus:bg-white focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-[#0f766e]/15"

@@ -33,9 +33,9 @@ export function NewChangeRequestModal({
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [classification, setClassification] = useState<
-    'out_of_scope' | 'in_scope'
-  >('out_of_scope');
-  const [hours, setHours] = useState('4');
+    'out_of_scope' | 'in_scope' | ''
+  >('');
+  const [hours, setHours] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -49,6 +49,10 @@ export function NewChangeRequestModal({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    if (!classification) {
+      setError('Please select a classification.');
+      return;
+    }
     setSubmitting(true);
     try {
       const res = await fetch(`/api/projects/${projectId}/change-requests`, {
@@ -133,7 +137,7 @@ export function NewChangeRequestModal({
               autoFocus
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Add Apple Pay express checkout button"
+              placeholder="Enter request title"
               className="w-full h-10 rounded-xl border border-[#d1dad6] bg-[#f7f9f8] hover:border-[#0f766e]/50 px-3.5 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:bg-white focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-[#0f766e]/15"
             />
           </div>
@@ -151,7 +155,7 @@ export function NewChangeRequestModal({
               rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Explain what the client asked for and why it falls outside the original agreement..."
+              placeholder="Enter description and scope rationale"
               className="w-full rounded-xl border border-[#d1dad6] bg-[#f7f9f8] hover:border-[#0f766e]/50 p-3.5 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:bg-white focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-[#0f766e]/15 resize-none"
             />
           </div>
@@ -169,7 +173,7 @@ export function NewChangeRequestModal({
                 }
               >
                 <SelectTrigger className="w-full">
-                  <SelectValue />
+                  <SelectValue placeholder="Select classification" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="out_of_scope">
@@ -191,6 +195,7 @@ export function NewChangeRequestModal({
                 type="number"
                 min="0"
                 step="0.25"
+                placeholder="Enter hours"
                 value={hours}
                 onChange={(e) => setHours(e.target.value)}
                 className="w-full h-10 rounded-xl border border-[#d1dad6] bg-[#f7f9f8] hover:border-[#0f766e]/50 px-3.5 text-sm font-mono text-[#0c1a17] focus:bg-white focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-[#0f766e]/15"

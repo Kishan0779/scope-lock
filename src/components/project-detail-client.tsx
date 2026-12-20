@@ -545,7 +545,7 @@ export function ProjectDetailClient({
                 icon={<Tag className="h-3.5 w-3.5" aria-hidden="true" />}
                 className="min-w-[160px]"
               >
-                <SelectValue placeholder="All Types" />
+                <SelectValue placeholder="Select type" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Types</SelectItem>
@@ -560,7 +560,7 @@ export function ProjectDetailClient({
                 icon={<Filter className="h-3.5 w-3.5" aria-hidden="true" />}
                 className="min-w-[180px]"
               >
-                <SelectValue placeholder="All Statuses" />
+                <SelectValue placeholder="Select status" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Statuses</SelectItem>
@@ -635,7 +635,7 @@ export function ProjectDetailClient({
                 aria-label="Deliverable title"
                 value={newScopeTitle}
                 onChange={(e) => setNewScopeTitle(e.target.value)}
-                placeholder="Deliverable title (e.g., Stripe checkout integration)"
+                placeholder="Enter deliverable title"
                 className="flex-1 h-10 rounded-xl border border-[#d1dad6] bg-[#f7f9f8] px-3.5 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:bg-white focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-[#0f766e]/15"
               />
               <input
@@ -643,7 +643,7 @@ export function ProjectDetailClient({
                 aria-label="Optional deliverable note"
                 value={newScopeDesc}
                 onChange={(e) => setNewScopeDesc(e.target.value)}
-                placeholder="Optional note"
+                placeholder="Enter optional note"
                 className="sm:w-64 h-10 rounded-xl border border-[#d1dad6] bg-[#f7f9f8] px-3.5 text-sm text-[#0c1a17] placeholder:text-[#647871] focus:bg-white focus:border-[#0f766e] focus:outline-none focus:ring-2 focus:ring-[#0f766e]/15"
               />
               <button
