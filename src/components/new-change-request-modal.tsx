@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Loader2, X } from 'lucide-react';
 import { calculateExtraCostCents, formatCents } from '@/lib/money';
+import { useEscapeKey } from '@/lib/use-escape-key';
 import { useToast } from './toast-provider';
 
 interface NewChangeRequestModalProps {
@@ -29,6 +30,8 @@ export function NewChangeRequestModal({
   const [hours, setHours] = useState('4');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEscapeKey(true, onClose);
 
   const previewCostCents =
     classification === 'in_scope'

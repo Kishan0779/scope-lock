@@ -1,6 +1,7 @@
 ﻿'use client';
 
 import { X } from 'lucide-react';
+import { useEscapeKey } from '@/lib/use-escape-key';
 
 export interface AuditLogEntry {
   id: string;
@@ -22,6 +23,7 @@ export function AuditTrailDrawer({
   logs,
   onClose,
 }: AuditTrailDrawerProps) {
+  useEscapeKey(true, onClose);
 
   return (
     <div

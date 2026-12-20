@@ -15,6 +15,7 @@ import {
   SUPPORTED_CURRENCIES,
   type SupportedCurrency,
 } from '@/lib/money';
+import { useEscapeKey } from '@/lib/use-escape-key';
 import { useToast } from './toast-provider';
 
 interface ProjectSummary {
@@ -69,6 +70,8 @@ export function DashboardClient({ userName }: { userName: string }) {
       setLoading(false);
     }
   }, [toast]);
+
+  useEscapeKey(modalOpen, () => setModalOpen(false));
 
   useEffect(() => {
     let cancelled = false;
