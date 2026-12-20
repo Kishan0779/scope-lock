@@ -26,6 +26,7 @@ import {
   type AuditLogEntry,
 } from './audit-trail-drawer';
 import { NewChangeRequestModal } from './new-change-request-modal';
+import { ApprovalStepper } from './approval-stepper';
 import { VerdictBanner } from './verdict-banner';
 import { useToast } from './toast-provider';
 
@@ -551,6 +552,7 @@ export function ProjectDetailClient({
                         <p className="text-xs text-zinc-400 leading-relaxed whitespace-pre-line">
                           {cr.description}
                         </p>
+                        <ApprovalStepper status={cr.status} />
                       </div>
                       <div className="text-right shrink-0">
                         <p className="font-mono text-base font-bold text-white tabular-nums">

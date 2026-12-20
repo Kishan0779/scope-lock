@@ -15,6 +15,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { formatCents } from '@/lib/money';
+import { ApprovalStepper } from './approval-stepper';
 import { useToast } from './toast-provider';
 
 interface PublicApprovalPayload {
@@ -307,6 +308,9 @@ export function PublicApprovalClient({ token }: { token: string }) {
             <p className="text-sm text-zinc-300 leading-relaxed whitespace-pre-line pt-1">
               {cr.description}
             </p>
+            <div className="pt-2">
+              <ApprovalStepper status={cr.status} />
+            </div>
           </div>
 
           {/* Cost Delta Strip */}
