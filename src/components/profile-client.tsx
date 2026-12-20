@@ -148,7 +148,7 @@ export function ProfileClient({ initialUser }: ProfileClientProps) {
       });
       if (!putRes.ok) {
         toast(
-          'Upload to Tigris failed. Check bucket CORS rules and credentials.',
+          'Could not upload your profile picture. Please try again.',
           'error'
         );
         return;
@@ -247,7 +247,7 @@ export function ProfileClient({ initialUser }: ProfileClientProps) {
               </p>
               <p className="text-xs text-[#647871]">
                 {avatarUrl
-                  ? 'Custom photo active (15-min signed URL)'
+                  ? 'Custom profile picture active'
                   : 'Showing initials fallback'}
               </p>
             </div>
@@ -304,7 +304,7 @@ export function ProfileClient({ initialUser }: ProfileClientProps) {
               )}
             </div>
             <p className="text-xs text-[#647871]">
-              PNG, JPEG, or WEBP &bull; max 2 MB &bull; Stored privately in Tigris.
+              PNG, JPEG, or WEBP &bull; max 2 MB &bull; Stored securely and privately.
               Falls back to your initials automatically if removed.
             </p>
           </div>

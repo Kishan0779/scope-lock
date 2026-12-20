@@ -62,7 +62,7 @@ export function AttachmentLightbox({
                 {attachment.fileName}
               </h2>
               <p className="text-xs font-mono text-[#465b55]">
-                {formatBytes(attachment.sizeBytes)} &bull; 15-min signed preview
+                {formatBytes(attachment.sizeBytes)} &bull; Private file preview
               </p>
             </div>
           </div>

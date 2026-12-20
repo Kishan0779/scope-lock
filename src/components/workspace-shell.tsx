@@ -154,7 +154,7 @@ export function WorkspaceShell({ user, initialProjects = [], children }: Workspa
               <p className="font-bold tracking-tight text-[15px] text-[#0c1a17]">
                 ScopeLock
               </p>
-              <p className="text-[11px] font-medium text-[#465b55] truncate">
+              <p className="text-xs font-medium text-[#465b55] truncate">
                 {currentUser.businessName || 'Client Scope OS'}
               </p>
             </div>
@@ -211,7 +211,7 @@ export function WorkspaceShell({ user, initialProjects = [], children }: Workspa
       >
         <div className="space-y-1">
           {!isCompact && (
-            <p className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#647871]">
+            <p className="px-2.5 pb-1 text-xs font-semibold uppercase tracking-wider text-[#647871]">
               Workspace
             </p>
           )}
@@ -243,7 +243,7 @@ export function WorkspaceShell({ user, initialProjects = [], children }: Workspa
         {projects.length > 0 && (
           <div className="space-y-1">
             {!isCompact && (
-              <p className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#647871]">
+              <p className="px-2.5 pb-1 text-xs font-semibold uppercase tracking-wider text-[#647871]">
                 Projects ({projects.length})
               </p>
             )}
@@ -276,7 +276,7 @@ export function WorkspaceShell({ user, initialProjects = [], children }: Workspa
                     {!isCompact && <span className="truncate">{p.name}</span>}
                   </span>
                   {!isCompact && pending > 0 && (
-                    <span className="relative z-10 rounded-full bg-amber-100 border border-amber-200 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 shrink-0">
+                    <span className="relative z-10 rounded-full bg-amber-100 border border-amber-200 px-1.5 py-0.5 text-xs font-bold text-amber-800 shrink-0">
                       {pending}
                     </span>
                   )}
@@ -318,7 +318,7 @@ export function WorkspaceShell({ user, initialProjects = [], children }: Workspa
               <p className="text-xs font-semibold text-[#0c1a17] truncate">
                 {currentUser.name}
               </p>
-              <p className="text-[11px] text-[#465b55] truncate">
+              <p className="text-xs text-[#465b55] truncate">
                 {currentUser.email}
               </p>
             </div>

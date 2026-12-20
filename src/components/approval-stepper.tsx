@@ -35,7 +35,7 @@ export function ApprovalStepper({ status }: { status: CrStatus }) {
   return (
     <ol
       aria-label="Approval workflow progress"
-      className="flex items-center gap-2 text-[11px] font-medium pt-1"
+      className="flex items-center gap-2 text-xs font-medium pt-1"
     >
       {/* Step 1: Logged */}
       <li

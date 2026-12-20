@@ -402,7 +402,7 @@ export function ProjectDetailClient({
         <VerdictBanner
           tone="draft"
           title={`${draftCrs.length} draft request${draftCrs.length === 1 ? '' : 's'} ready to send`}
-          description="Share a zero-login approval link so your client can sign off."
+          description="Share an approval link so your client can review and sign off."
           actionLabel="Show drafts"
           onAction={() => {
             setActiveTab('requests');

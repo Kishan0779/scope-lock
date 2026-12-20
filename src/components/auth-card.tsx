@@ -99,13 +99,13 @@ export function AuthCard() {
         <span>Try Live Demo (1-Click)</span>
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </button>
-      <p className="mt-2.5 text-center text-[11px] text-[#4a5d57]">
-        No signup needed &bull; Instant pre-seeded workspace
+      <p className="mt-2.5 text-center text-xs text-[#4a5d57]">
+        No signup needed &bull; Explore with sample projects
       </p>
 
       <div className="my-5 flex items-center gap-3" aria-hidden="true">
         <div className="h-px flex-1 bg-[#e2e7e4]" />
-        <span className="text-[11px] uppercase tracking-wider text-[#4a5d57] font-medium">
+        <span className="text-xs uppercase tracking-wider text-[#4a5d57] font-medium">
           or use email
         </span>
         <div className="h-px flex-1 bg-[#e2e7e4]" />

@@ -51,8 +51,8 @@ export function AuditTrailDrawer({
               <History className="h-4 w-4" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <p className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#465b55]">
-                Immutable Audit Trail
+              <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[#465b55]">
+                Activity History
               </p>
               <h2
                 id="audit-drawer-title"
@@ -102,7 +102,7 @@ export function AuditTrailDrawer({
                           ({log.actorType})
                         </span>
                       </span>
-                      <span className="rounded-md bg-white border border-[#dfe6e3] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-[#465b55]">
+                      <span className="rounded-md bg-white border border-[#dfe6e3] px-2 py-0.5 font-mono text-xs font-semibold uppercase text-[#465b55]">
                         {log.action.replace(/_/g, ' ')}
                       </span>
                     </div>
@@ -111,7 +111,7 @@ export function AuditTrailDrawer({
                         {log.note}
                       </p>
                     )}
-                    <p className="text-[11px] font-mono text-[#647871] pt-0.5">
+                    <p className="text-xs font-mono text-[#647871] pt-0.5">
                       {new Date(log.createdAt)
                         .toISOString()
                         .replace('T', ' ')

@@ -115,7 +115,7 @@ export function AttachmentUploader({
       });
       if (!putRes.ok) {
         toast(
-          'Upload to Tigris failed. Check bucket CORS rules and credentials.',
+          'Could not upload this file. Please try again.',
           'error'
         );
         return;
@@ -179,7 +179,7 @@ export function AttachmentUploader({
           <span>
             Proof Attachments ({attachments.length}/{MAX_ATTACHMENTS_PER_REQUEST})
           </span>
-          <span className="text-[11px] text-[#647871] hidden sm:inline">
+          <span className="text-xs text-[#647871] hidden sm:inline">
             &bull; PNG, JPEG, WEBP, PDF &bull; max 5 MB
           </span>
         </div>
@@ -205,7 +205,7 @@ export function AttachmentUploader({
               }
               inputRef.current?.click();
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#d5ddd9] bg-[#f7f9f8] hover:bg-[#eef2f0] hover:border-[#0f766e]/40 px-2.5 py-1 text-[11px] font-medium text-[#0c1a17] transition-colors disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#d5ddd9] bg-[#f7f9f8] hover:bg-[#eef2f0] hover:border-[#0f766e]/40 px-2.5 py-1 text-xs font-medium text-[#0c1a17] transition-colors disabled:opacity-50 cursor-pointer"
           >
             {uploading ? (
               <Loader2 className="h-3 w-3 animate-spin" />
@@ -244,7 +244,7 @@ export function AttachmentUploader({
                       })
                     }
                     className="text-[#0c1a17] hover:text-[#0f766e] truncate max-w-[180px] inline-flex items-center gap-1 transition-colors cursor-pointer"
-                    title={`Preview ${att.fileName} (15-min signed link)`}
+                    title={`Preview ${att.fileName} `}
                   >
                     <span className="truncate">{att.fileName}</span>
                     <ExternalLink className="h-3 w-3 shrink-0 text-[#647871]" aria-hidden="true" />
@@ -252,12 +252,12 @@ export function AttachmentUploader({
                 ) : (
                   <span
                     className="text-[#4a5d57] truncate max-w-[180px]"
-                    title="Tigris storage not configured yet"
+                    title="Preview is temporarily unavailable"
                   >
                     {att.fileName}
                   </span>
                 )}
-                <span className="text-[10px] font-mono text-[#647871] shrink-0">
+                <span className="text-xs font-mono text-[#647871] shrink-0">
                   {formatBytes(att.sizeBytes)}
                 </span>
                 <button

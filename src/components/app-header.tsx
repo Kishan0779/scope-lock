@@ -61,7 +61,7 @@ export function AppHeader({ user }: AppHeaderProps) {
             <span className="text-xs font-semibold text-[#0c1a17]">
               {user.name}
             </span>
-            <span className="text-[11px] text-[#4a5d57]">
+            <span className="text-xs text-[#4a5d57]">
               {user.businessName || user.email}
             </span>
           </div>

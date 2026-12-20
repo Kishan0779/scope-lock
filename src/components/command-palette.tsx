@@ -193,7 +193,7 @@ export function CommandPalette({ compact = false }: { compact?: boolean }) {
           {!compact && <span className="text-[13px] font-medium">Search...</span>}
         </span>
         {!compact && (
-          <kbd className="inline-flex items-center rounded-md border border-[#d5ddd9] bg-white px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#465b55]">
+          <kbd className="inline-flex items-center rounded-md border border-[#d5ddd9] bg-white px-1.5 py-0.5 font-mono text-xs font-medium text-[#465b55]">
             Ctrl K
           </kbd>
         )}
@@ -227,7 +227,7 @@ export function CommandPalette({ compact = false }: { compact?: boolean }) {
                 aria-label="Search commands and projects"
                 className="flex-1 h-12 bg-transparent text-sm text-[#0c1a17] placeholder:text-[#647871] focus:outline-none"
               />
-              <kbd className="rounded border border-[#e2e7e4] bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#4a5d57]">
+              <kbd className="rounded border border-[#e2e7e4] bg-white px-1.5 py-0.5 font-mono text-xs text-[#4a5d57]">
                 ESC
               </kbd>
             </div>
@@ -246,7 +246,7 @@ export function CommandPalette({ compact = false }: { compact?: boolean }) {
                   return (
                     <React.Fragment key={item.id}>
                       {showGroup && (
-                        <p className="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#647871]">
+                        <p className="px-2.5 pt-2 pb-1 text-xs font-semibold uppercase tracking-wider text-[#647871]">
                           {item.group}
                         </p>
                       )}
@@ -269,7 +269,7 @@ export function CommandPalette({ compact = false }: { compact?: boolean }) {
                               {item.label}
                             </p>
                             {item.sublabel && (
-                              <p className="text-[11px] text-[#4a5d57] truncate">
+                              <p className="text-xs text-[#4a5d57] truncate">
                                 {item.sublabel}
                               </p>
                             )}
@@ -288,7 +288,7 @@ export function CommandPalette({ compact = false }: { compact?: boolean }) {
             </div>
 
             {/* Footer Hints */}
-            <div className="flex items-center justify-between px-4 py-2 border-t border-[#e2e7e4] bg-[#f7f9f8] text-[10px] text-[#4a5d57] font-mono">
+            <div className="flex items-center justify-between px-4 py-2 border-t border-[#e2e7e4] bg-[#f7f9f8] text-xs text-[#4a5d57] font-mono">
               <div className="flex items-center gap-3">
                 <span>↑↓ navigate</span>
                 <span>↵ select</span>

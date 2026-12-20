@@ -295,7 +295,7 @@ export function PublicApprovalClient({ token }: { token: string }) {
         {/* Project Summary */}
         <section className="surface-card rounded-2xl border border-[#e2e7e4] p-5 sm:p-6 space-y-5 shadow-sm">
           <div className="space-y-1">
-            <p className="text-[11px] font-mono uppercase tracking-wider text-[#647871]">
+            <p className="text-xs font-mono uppercase tracking-wider text-[#647871]">
               Change Request Review &bull; {project.name}
             </p>
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0c1a17]">
@@ -312,13 +312,13 @@ export function PublicApprovalClient({ token }: { token: string }) {
           {/* Cost Delta Strip */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[#e2e7e4]">
             <div className="rounded-xl bg-[#f7f9f8] border border-[#e2e7e4] p-3.5">
-              <p className="text-[11px] text-[#4a5d57]">Original Budget</p>
+              <p className="text-xs text-[#4a5d57]">Original Budget</p>
               <p className="mt-1 font-mono text-base font-semibold text-[#0c1a17]">
                 {formatCents(project.originalBudgetCents, project.currency)}
               </p>
             </div>
             <div className="rounded-xl bg-[#f7f9f8] border border-teal-200 p-3.5">
-              <p className="text-[11px] text-[#0f766e]">
+              <p className="text-xs text-[#0f766e]">
                 Additional Cost ({Number(cr.estimatedHours)}h est.)
               </p>
               <p className="mt-1 font-mono text-base font-bold text-[#0f766e]">
@@ -328,7 +328,7 @@ export function PublicApprovalClient({ token }: { token: string }) {
               </p>
             </div>
             <div className="rounded-xl bg-[#f7f9f8] border border-[#e2e7e4] p-3.5">
-              <p className="text-[11px] text-[#4a5d57]">Updated If Approved</p>
+              <p className="text-xs text-[#4a5d57]">Updated If Approved</p>
               <p className="mt-1 font-mono text-base font-semibold text-[#0c1a17]">
                 {formatCents(updatedTotalCents, project.currency)}
               </p>
@@ -369,7 +369,7 @@ export function PublicApprovalClient({ token }: { token: string }) {
                           <p className="text-[#0c1a17] font-medium truncate">
                             {att.fileName}
                           </p>
-                          <p className="text-[10px] font-mono text-[#4a5d57]">
+                          <p className="text-xs font-mono text-[#4a5d57]">
                             {formatBytes(att.sizeBytes)} &bull; preview
                           </p>
                         </div>
@@ -528,7 +528,7 @@ export function PublicApprovalClient({ token }: { token: string }) {
                       ({log.actorType}) &bull; {log.action.replace(/_/g, ' ')}
                     </span>
                   </div>
-                  <span className="font-mono text-[10px] text-[#647871]">
+                  <span className="font-mono text-xs text-[#647871]">
                     {new Date(log.createdAt)
                       .toISOString()
                       .replace('T', ' ')

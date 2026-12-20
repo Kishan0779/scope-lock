@@ -50,8 +50,8 @@ export default async function HomePage() {
 
             <p className="text-base sm:text-lg text-[#4a5d57] max-w-xl leading-relaxed">
               Lock baseline deliverables, attach proof screenshots or PDFs, and
-              send clients a zero-login approval link with an immutable audit
-              trail and accurate integer-cent billing totals.
+              send clients a simple approval link with a timestamped decision
+              record and accurate billing totals.
             </p>
 
             <ul className="grid sm:grid-cols-2 gap-3 pt-2 max-w-xl">
@@ -61,9 +61,9 @@ export default async function HomePage() {
                 </div>
                 <div>
                   <p className="text-xs font-semibold text-[#0c1a17]">
-                    Zero-Login Client Portal
+                    One-Link Client Approval
                   </p>
-                  <p className="text-[11px] text-[#4a5d57] mt-0.5 leading-relaxed">
+                  <p className="text-xs text-[#4a5d57] mt-0.5 leading-relaxed">
                     Clients approve or defer extra cost in one click.
                   </p>
                 </div>
@@ -76,8 +76,8 @@ export default async function HomePage() {
                   <p className="text-xs font-semibold text-[#0c1a17]">
                     Private Proof Attachments
                   </p>
-                  <p className="text-[11px] text-[#4a5d57] mt-0.5 leading-relaxed">
-                    Direct-to-Tigris uploads with 15-min signed URLs.
+                  <p className="text-xs text-[#4a5d57] mt-0.5 leading-relaxed">
+                    Attach screenshots and PDFs securely for client review.
                   </p>
                 </div>
               </li>
@@ -87,10 +87,10 @@ export default async function HomePage() {
                 </div>
                 <div>
                   <p className="text-xs font-semibold text-[#0c1a17]">
-                    Immutable Audit Trail
+                    Verified Decision History
                   </p>
-                  <p className="text-[11px] text-[#4a5d57] mt-0.5 leading-relaxed">
-                    Every link share and decision is timestamped in UTC.
+                  <p className="text-xs text-[#4a5d57] mt-0.5 leading-relaxed">
+                    Every request, share, and client sign-off is timestamped.
                   </p>
                 </div>
               </li>
@@ -100,10 +100,10 @@ export default async function HomePage() {
                 </div>
                 <div>
                   <p className="text-xs font-semibold text-[#0c1a17]">
-                    Integer-Cent Billing Math
+                    Exact Billing Totals
                   </p>
-                  <p className="text-[11px] text-[#4a5d57] mt-0.5 leading-relaxed">
-                    Zero rounding drift across CSV &amp; print-ready PDF.
+                  <p className="text-xs text-[#4a5d57] mt-0.5 leading-relaxed">
+                    Clear, accurate totals ready for CSV or PDF export.
                   </p>
                 </div>
               </li>

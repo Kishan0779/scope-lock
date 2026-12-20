@@ -28,7 +28,7 @@ export function SectionDivider({
       className={`relative flex items-center gap-3 py-1 ${className}`}
     >
       <div className="flex-1 h-px bg-gradient-to-r from-transparent via-[#cfd9d4] to-[#cfd9d4]" />
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#dce4e0] bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#465b55] shadow-[0_1px_2px_rgba(12,26,23,0.04)]">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#dce4e0] bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#465b55] shadow-[0_1px_2px_rgba(12,26,23,0.04)]">
         {icon}
         {label}
       </span>
