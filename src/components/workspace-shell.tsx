@@ -402,7 +402,15 @@ export function WorkspaceShell({ user, initialProjects = [], children }: Workspa
           <CommandPalette compact />
         </header>
 
-        <div className="flex-1 w-full min-w-0">{children}</div>
+        <motion.div
+          key={pathname}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          className="flex-1 w-full min-w-0"
+        >
+          {children}
+        </motion.div>
       </div>
     </div>
   );
